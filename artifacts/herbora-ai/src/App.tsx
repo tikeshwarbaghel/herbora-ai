@@ -1,11 +1,12 @@
+import { HerbDetailPanel } from "./herb-details-panel";
 import type { IdentifyResponse } from "@/lib/herb-service";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { ArrowDownWideNarrow, ArrowLeft, ArrowRight, Bookmark, BookOpen, Check, ChevronDown, CircleAlert, FlaskConical, Grid2X2, ImagePlus, Info, Leaf, List, LoaderCircle, LogOut, Menu, Search, Settings, ShieldCheck, Sprout, Upload, UserRound, X } from "lucide-react";
-import { Link, Redirect, Route, Switch, Router as WouterRouter, useLocation, useParams } from "wouter";
+import { ArrowDownWideNarrow, ArrowLeft, ArrowRight, Bookmark, BookOpen, Check, ChevronDown, CircleAlert, FlaskConical, Grid2X2, ImagePlus, Info, Leaf, List, LoaderCircle, LogOut, Menu, Moon, Search, Settings, ShieldCheck, Sprout, Sun, Upload, UserRound, X } from "lucide-react";
+import { Link, Redirect, Route, Switch, Router as WouterRouter, useLocation, useParams, useSearch } from "wouter";
 import { ClerkProvider, SignIn, SignUp, useClerk, useUser } from "@clerk/react";
 import { useSignIn } from "@clerk/react/legacy";
 import { shadcn } from "@clerk/themes";
@@ -26,38 +27,26 @@ if (!clerkPubKey) throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY in .env fi
 const clerkAppearance = {
   theme: shadcn,
   cssLayerName: "clerk",
-  options: { logoPlacement: "inside" as const, logoLinkUrl: basePath || "/", logoImageUrl: `${window.location.origin}${basePath}/logo.svg` },
+  options: { logoPlacement: "none" as const },
   variables: {
-    colorPrimary: "#16834A", colorForeground: "#18251D", colorMutedForeground: "#4B5B50",
-    colorDanger: "#B42318", colorBackground: "#FFFFFF", colorInput: "#FFFFFF",
-    colorInputForeground: "#18251D", colorNeutral: "#D7E2D5", fontFamily: "DM Sans, sans-serif", borderRadius: "0.75rem",
+    colorPrimary: "#16834A",
+    colorDanger: "#B42318",
+    fontFamily: "DM Sans, sans-serif",
+    borderRadius: "0.75rem",
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "bg-white rounded-2xl w-[440px] max-w-full overflow-hidden",
-    card: "!shadow-none !border-0 !bg-transparent !rounded-none",
-    footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
-    headerTitle: "text-[#123D2B] font-semibold",
-    headerSubtitle: "text-[#4B5B50]",
-    socialButtonsBlockButtonText: "text-[#18251D]",
-    formFieldLabel: "text-[#18251D]",
-    footerActionLink: "text-[#16834A]",
-    footerActionText: "text-[#4B5B50]",
-    dividerText: "text-[#4B5B50]",
-    identityPreviewEditButton: "text-[#16834A]",
-    formFieldSuccessText: "text-[#237A45]",
-    alertText: "text-[#B42318]",
-    logoBox: "rounded-xl",
-    logoImage: "object-contain",
-    socialButtonsBlockButton: "border-[#D7E2D5] bg-white",
-    formButtonPrimary: "bg-[#16834A] hover:bg-[#123D2B] text-white",
-    formFieldInput: "border-[#D7E2D5] bg-white text-[#18251D]",
-    footerAction: "text-[#4B5B50]",
-    dividerLine: "bg-[#D7E2D5]",
-    alert: "border-[#B42318]",
-    otpCodeFieldInput: "border-[#D7E2D5] text-[#18251D]",
-    formFieldRow: "text-[#18251D]",
-    main: "text-[#18251D]",
+    cardBox: "!bg-transparent !shadow-none !border-0 w-full overflow-visible",
+    card: "!shadow-none !border-0 !bg-transparent !rounded-none !p-0",
+    footer: "!shadow-none !border-0 !bg-transparent !rounded-none !pt-2",
+    headerTitle: "font-semibold text-2xl text-center tracking-tight",
+    headerSubtitle: "text-sm text-center opacity-80 mt-1 mb-2",
+    formFieldLabel: "text-xs font-semibold tracking-wide uppercase",
+    formFieldInput: "rounded-xl text-sm transition-all",
+    socialButtonsBlockButton: "rounded-xl font-medium transition-all text-sm py-2.5",
+    formButtonPrimary: "rounded-xl font-semibold text-sm py-3 transition-all",
+    footerActionLink: "font-semibold underline-offset-4 hover:underline",
+    dividerLine: "opacity-40",
   },
 };
 const navItems = [
@@ -69,6 +58,19 @@ const navItems = [
   { href: "/evidence-safety", label: "Evidence & safety", icon: ShieldCheck },
   { href: "/about", label: "About & method", icon: Info },
 ];
+
+const pageHints: Record<string, string> = {
+  "/": "AI-based Ayurvedic herbal knowledge platform",
+  "/identify": "Upload a leaf photo and get an AI identification",
+  "/herbs": "Browse all herb records with filters",
+  "/search": "Search herbs by name, family or property",
+  "/recommendations": "Herbs linked by family and plant part",
+  "/evidence-safety": "Sources, references and safety notes",
+  "/about": "Methodology, dataset and model results",
+  "/profile": "Your account details",
+  "/saved-herbs": "Herbs you saved on this device",
+  "/settings": "Account preferences",
+};
 
 const pageTitles: Record<string, string> = {
   "/": "Overview",
@@ -93,11 +95,26 @@ function PageMeta({ title, description }: { title: string; description: string }
   return null;
 }
 
+function maskEmail(email?: string): string {
+  if (!email) return "";
+  const parts = email.split("@");
+  if (parts.length !== 2) return email;
+  const [local, domain] = parts;
+  if (local.length <= 2) return `${local[0]}***@${domain}`;
+  return `${local.slice(0, 2)}***@${domain}`;
+}
+
 function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const [, setLocation] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">(() => { try { return localStorage.getItem("herbora-theme") === "dark" ? "dark" : "light"; } catch { return "light"; } });
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try { localStorage.setItem("herbora-theme", theme); } catch { /* ignore */ }
+  }, [theme]);
   const { user } = useUser();
   const { signOut } = useClerk();
   const globalSearchRef = useRef<HTMLInputElement>(null);
@@ -125,7 +142,7 @@ function Shell({ children }: { children: ReactNode }) {
   return <div className="app-shell">
     {menuOpen && <button type="button" className="sidebar-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)}/>}
     <aside className={`sidebar ${menuOpen ? "is-open" : ""}`} id="primary-navigation">
-      <Link href="/" className="brand" aria-label="HERBORA AI overview" onClick={() => setMenuOpen(false)}>
+      <Link href="/" className="brand" aria-label="HERBORA AI overview" onClick={() => { if (window.innerWidth < 881) setMenuOpen(false); }}>
         <span className="brand-mark"><Sprout size={23}/></span>
         <span><b>HERBORA</b><small>AYURVEDIC HERBAL AI</small></span>
       </Link>
@@ -134,14 +151,14 @@ function Shell({ children }: { children: ReactNode }) {
       <nav className="sidebar-nav" aria-label="Main navigation">
         {primaryItems.map(({ href, label, icon: Icon }) => {
           const active = location === href || (href === "/herbs" && location.startsWith("/herbs/"));
-          return <Link key={href} href={href} onClick={() => setMenuOpen(false)} className={`sidebar-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`link-nav-${href === "/" ? "overview" : href.slice(1).replaceAll("/", "-")}`}><Icon size={18}/><span>{label}</span>{active && <span className="sidebar-active-mark"/>}</Link>;
+          return <Link key={href} href={href} onClick={() => { if (window.innerWidth < 881) setMenuOpen(false); }} className={`sidebar-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`link-nav-${href === "/" ? "overview" : href.slice(1).replaceAll("/", "-")}`}><Icon size={18}/><span>{label}</span>{active && <span className="sidebar-active-mark"/>}</Link>;
         })}
       </nav>
       <p className="sidebar-label sidebar-label-spaced">Study & references</p>
       <nav className="sidebar-nav" aria-label="Study and reference navigation">
         {studyItems.map(({ href, label, icon: Icon }) => {
           const active = location === href;
-          return <Link key={href} href={href} onClick={() => setMenuOpen(false)} className={`sidebar-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`link-nav-${href.slice(1)}`}><Icon size={18}/><span>{label}</span>{active && <span className="sidebar-active-mark"/>}</Link>;
+          return <Link key={href} href={href} onClick={() => { if (window.innerWidth < 881) setMenuOpen(false); }} className={`sidebar-link ${active ? "active" : ""}`} aria-current={active ? "page" : undefined} data-testid={`link-nav-${href.slice(1)}`}><Icon size={18}/><span>{label}</span>{active && <span className="sidebar-active-mark"/>}</Link>;
         })}
       </nav>
       <div className="sidebar-bottom">
@@ -156,12 +173,15 @@ function Shell({ children }: { children: ReactNode }) {
         <form className="global-search" role="search" onSubmit={(event) => { event.preventDefault(); if (globalQuery.trim()) setLocation(`/search?q=${encodeURIComponent(globalQuery.trim())}`); }}>
           <Search size={18}/><input ref={globalSearchRef} value={globalQuery} onChange={(event) => setGlobalQuery(event.target.value)} placeholder="Search herbs and records" aria-label="Search the herb library" data-testid="input-global-search"/><kbd>/</kbd>
         </form>
+        <div className="topbar-actions">
+        <Link href="/identify" className="topbar-cta" data-testid="link-topbar-identify"><ImagePlus size={16}/><span>Identify a herb</span></Link>
+        <button type="button" className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Light mode" : "Dark mode"} data-testid="button-theme-toggle">{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
         {user ? <details className="account-menu" ref={accountMenuRef}>
           <summary aria-label={`Account menu for ${displayName}`} data-testid="button-account-menu">
             <span className="account-avatar">{user.imageUrl ? <img src={user.imageUrl} alt=""/> : initials}</span><span className="account-menu-name">{displayName}</span><ChevronDown size={15}/>
           </summary>
           <div className="account-menu-panel">
-            <div className="account-menu-identity"><strong>{displayName}</strong><span>{user.primaryEmailAddress?.emailAddress}</span></div>
+            <div className="account-menu-identity"><strong>{displayName}</strong><span>{maskEmail(user.primaryEmailAddress?.emailAddress)}</span></div>
             <Link href="/profile" data-testid="link-profile"><UserRound size={16}/>My profile</Link>
             <Link href="/saved-herbs" data-testid="link-saved-herbs"><Bookmark size={16}/>Saved herbs</Link>
             <Link href="/settings" data-testid="link-settings"><Settings size={16}/>Settings</Link>
@@ -169,6 +189,7 @@ function Shell({ children }: { children: ReactNode }) {
             <button type="button" onClick={() => void signOut({ redirectUrl: basePath || "/" })} data-testid="button-sign-out"><LogOut size={16}/>Sign out</button>
           </div>
         </details> : <Link href="/sign-in" className="account-signin" data-testid="link-sign-in"><UserRound size={17}/><span>Sign in</span></Link>}
+        </div>
       </header>
       <main className="page-wrap">{children}</main>
       <footer className="footer"><div className="footer-copy"><span className="footer-brand">HERBORA AI</span><span>AI-Based Ayurvedic Herbal Knowledge and Recommendation System · academic project.</span><span>Plant images: Wikimedia Commons and iNaturalist (credited on each profile). Identification model: BioCLIP 2 trained on DIMPSAR.</span></div><nav className="footer-nav" aria-label="Footer navigation"><Link href="/herbs">Explore herbs</Link><Link href="/search">Search</Link><Link href="/about">About project</Link><Link href="/evidence-safety">Evidence & safety <ArrowRight size={14}/></Link></nav><p className="footer-disclaimer">Educational use only. Not medical advice.</p></footer>
@@ -190,9 +211,10 @@ function HerbCard({ herb, list = false }: { herb: Herb; list?: boolean }) {
     ...(herb.constituents.length ? ["Constituents"] : []),
     ...(herb.references.length ? ["References"] : []),
   ];
+  const localNames = localNamesText(herb, 2);
   return <article className="saved-card" data-testid={`card-herb-${herb.id}`}>
     <Link href={`/herbs/${herb.id}`} className={`herb-card ${list ? "list-card" : ""}`}>
-      <HerbVisual herb={herb}/><div className="herb-card-copy"><span className="micro-label">{herb.family || "Family not recorded"}</span><h3>{herb.commonName}</h3><p className="latin">{herb.botanicalName}</p>{localNamesText(herb, 2) && <p className="herb-summary" style={{ margin: "0 0 6px", fontSize: "0.85em" }}>{localNamesText(herb, 2)}</p>}<p className="herb-summary">{herb.overview || "No summary has been added to this record."}</p><div className="chip-row">{herb.plantParts.map((part) => <span className="chip" key={part}>{part}</span>)}{categories.map((item) => <span className="chip" key={item}>{item}</span>)}</div></div><span className="card-arrow" aria-hidden="true"><ArrowRight size={16}/></span>
+      <HerbVisual herb={herb}/><div className="herb-card-copy"><span className="micro-label">{herb.family || "Family not recorded"}</span><h3 title={herb.commonName}>{herb.commonName}</h3><p className="latin" title={herb.botanicalName}>{herb.botanicalName}</p><p className={`herb-card-local ${!localNames ? "is-empty" : ""}`} title={localNames || ""}>{localNames || "\u00A0"}</p><p className="herb-summary">{herb.overview || "No summary has been added to this record."}</p><div className="chip-row">{herb.plantParts.map((part) => <span className="chip" key={part}>{part}</span>)}{categories.map((item) => <span className="chip" key={item}>{item}</span>)}</div></div><span className="card-arrow" aria-hidden="true"><ArrowRight size={16}/></span>
     </Link>
     <button type="button" className="bookmark-button" aria-label={bookmarked ? `Remove ${herb.commonName} from saved herbs` : `Save ${herb.commonName}`} aria-pressed={bookmarked} onClick={() => user ? toggle(herb.id) : setLocation("/sign-in")}><Bookmark size={18} fill={bookmarked ? "currentColor" : "none"}/></button>
   </article>;
@@ -268,8 +290,9 @@ function IdentifyPage() {
   return <><PageMeta title="Identify a medicinal herb" description="Upload a plant image and get a possible match from the trained model, with a confidence score."/><PageIntro eyebrow="Image study · AI model" title="Identify a medicinal herb." description="Upload a clear leaf or plant image to explore a possible match. A trained image model suggests the most likely matches with a confidence score. Treat every result as a suggestion, not proof."/>
     <div className="identify-layout"><section className="upload-panel">
       <div className="panel-topline"><span className="eyebrow">01 / Upload</span><span className="file-limit">JPG · PNG · WEBP <i/> UP TO 10 MB</span></div>
+      <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden onChange={(e) => processFile(e.target.files?.[0])} data-testid="input-plant-image"/>
       {!file ? <div className="drop-zone" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); processFile(e.dataTransfer.files[0]); }} aria-label="Drop an image here">
-        <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden onChange={(e) => processFile(e.target.files?.[0])} data-testid="input-plant-image"/>
+        
         <div className="upload-icon"><Upload size={24}/></div><h2>Drop a plant image here</h2><p>or choose a file from your device</p><button type="button" className="button button-outline" onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}>Browse files</button><small>The image is sent only to your own API server for identification.</small>
       </div> : <div className="preview-box"><img src={preview} alt={`Preview of ${file.name}`}/><div className="preview-caption"><span><b>{file.name}</b><small>{(file.size / 1024 / 1024).toFixed(2)} MB · ready to review</small></span><button className="icon-button" type="button" onClick={remove} aria-label="Remove image"><X size={18}/></button></div></div>}
       {error && <p className="form-error" role="alert"><CircleAlert size={16}/>{error}</p>}
@@ -328,12 +351,8 @@ function HerbProfilePage() {
   const siblings = herbs.filter((item) => item.id !== herb.id && (item.family === herb.family || item.plantParts.some((part) => herb.plantParts.includes(part)))).slice(0, 3);
   return <><PageMeta title={herb.commonName} description={`Educational botanical profile for ${herb.commonName}.`}/><Link href="/herbs" className="back-link"><ArrowLeft size={15}/> Back to library</Link>
      <section className="profile-head"><HerbVisual herb={herb}/><div><p className="eyebrow">Herb profile</p><h1>{herb.commonName}</h1><p className="profile-latin">{herb.botanicalName}</p>{localNamesText(herb, 6) && <p className="profile-overview" style={{ margin: "0 0 10px" }}><b>Local names:</b> {localNamesText(herb, 6)}</p>}<div className="profile-tags"><span className="chip">{herb.family || "Family not recorded"}</span>{herb.plantParts.map((item) => <span className="chip" key={item}>{item}</span>)}</div><p className="profile-overview">{herb.overview || "No overview has been added to this record."}</p><HerbBookmark herbId={herb.id} herbName={herb.commonName}/></div></section>
-    <div className="profile-columns"><div className="profile-main">
-      <section className="info-section"><p className="eyebrow">Traditional knowledge</p><h2>Use in traditional context</h2>{herb.traditionalUses.length ? <ul className="clean-list">{herb.traditionalUses.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="missing-note">No traditional-use notes have been added to this record.</p>}<p className="section-caveat">Traditional knowledge is presented as cultural and historical context, not as evidence of clinical efficacy.</p></section>
-      <section className="info-section"><p className="eyebrow">Documented fields</p><h2>What this record contains</h2><div className="data-rows"><DataRow label="Properties" count={herb.properties.length}/><DataRow label="Constituents" count={herb.constituents.length}/><DataRow label="Formulations" count={herb.formulations.length}/><DataRow label="Evidence references" count={herb.references.length}/></div>
-        {herb.properties.length > 0 && <RecordList title="Properties" items={herb.properties.map((item) => item.description ? `${item.name} — ${item.description}` : item.name)}/>}
-        {herb.constituents.length > 0 && <RecordList title="Constituents" items={herb.constituents.map((item) => item.note ? `${item.name} — ${item.note}` : item.name)}/>}
-        {herb.formulations.length > 0 && <RecordList title="Formulations" items={herb.formulations.map((item) => item.note ? `${item.name} — ${item.note}` : item.name)}/>}
+    <HerbDetailPanel herb={herb}/><div className="profile-columns"><div className="profile-main">
+      <section className="info-section"><p className="eyebrow">References</p><h2>Sources for this record</h2>
         {herb.references.length > 0 && <div className="profile-references"><h3>Source references</h3>{herb.references.map((reference) => <div key={reference.id}><span className="micro-label">{reference.category} · {reference.topic}</span><p>{reference.title}</p>{reference.sourceUrl && <a className="under-link" href={reference.sourceUrl} target="_blank" rel="noreferrer">View source <ArrowRight size={13}/></a>}</div>)}</div>}
         <p className="missing-note">An empty field means no entry is currently available here; it does not mean the information is unknown in the wider literature.</p></section>
     </div><aside className="profile-side"><div className="side-card safety-card"><ShieldCheck size={20}/><p className="eyebrow">Safety record</p>{safety.length ? <><h3>Safety notes (preliminary)</h3>{safety.map((record) => <div key={record.id}>{[...record.precautions, ...record.contraindications, ...record.interactions].map((note, index) => <p key={`${record.id}-${index}`}>{note}</p>)}{record.sourceUrl && <a className="under-link" href={record.sourceUrl} target="_blank" rel="noreferrer">Open safety source <ArrowRight size={14}/></a>}</div>)}</> : <><h3>No source-linked safety record</h3><p>No safety notes have been added for this herb yet. Do not interpret this as a safety assurance.</p></>}<Link href="/evidence-safety" className="under-link">Read the safety note <ArrowRight size={14}/></Link></div><div className="side-card"><p className="eyebrow">Record details</p><p>Plant family <b>{herb.family || "Not recorded"}</b></p><p>Plant parts <b>{herb.plantParts.join(", ") || "Not recorded"}</b></p><p>Image <b>{herb.imageUrl ? "Available" : "Not supplied"}</b></p>{herb.imageCredit && <p className="missing-note">{herb.imageCredit}</p>}<p>Record status <b>{herb.verificationStatus || "Not recorded"}</b></p>{herb.overviewSource && <p className="missing-note">Overview source: {herb.overviewSource}</p>}</div></aside></div>
@@ -345,10 +364,14 @@ function DataRow({ label, count }: { label: string; count: number }) { return <d
 function RecordList({ title, items }: { title: string; items: string[] }) { return <div className="profile-record-list"><h3>{title}</h3><ul className="clean-list">{items.map((item) => <li key={item}>{item}</li>)}</ul></div>; }
 
 function SearchPage() {
-  const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get("q") || ""); const [submitted, setSubmitted] = useState(""); const [results, setResults] = useState<Herb[]>([]); const [loading, setLoading] = useState(false);
+  // useSearch() wouter hook — URL ke ?q= param ko reactively track karta hai
+  const searchString = useSearch();
+  const urlQ = new URLSearchParams(searchString).get("q") ?? "";
+  const [query, setQuery] = useState(urlQ); const [submitted, setSubmitted] = useState(""); const [results, setResults] = useState<Herb[]>([]); const [loading, setLoading] = useState(false);
   const [recent, setRecent] = useState<string[]>(() => { try { return JSON.parse(sessionStorage.getItem("herbora-recent-searches") || "[]") as string[]; } catch { return []; } });
   const run = async (value = query) => { const q = value.trim(); if (!q) return; setQuery(q); setSubmitted(q); setLoading(true); try { const found = await searchHerbs(q); setResults(found); const next = [q, ...recent.filter((item) => item.toLowerCase() !== q.toLowerCase())].slice(0, 5); setRecent(next); sessionStorage.setItem("herbora-recent-searches", JSON.stringify(next)); } finally { setLoading(false); } };
-  useEffect(() => { const initial = new URLSearchParams(window.location.search).get("q"); if (initial?.trim()) void run(initial); }, []);
+  // Jab bhi URL ka q param change ho (topbar search se navigate karne par), search bar sync karo aur search chalao
+  useEffect(() => { if (urlQ.trim()) { setQuery(urlQ); void run(urlQ); } }, [urlQ]);
   const clearRecent = () => { setRecent([]); sessionStorage.removeItem("herbora-recent-searches"); };
   return <><PageMeta title="Intelligent search" description="Search across all herb records."/><PageIntro eyebrow="Search" title="Find knowledge, naturally." description="Search names, botanical names, families, plant parts and categories in the herb records, including Hindi, Kannada and Sanskrit names. Search is keyword-based and typo-tolerant."/>
     <form className="search-page-form" onSubmit={(e) => { e.preventDefault(); void run(); }}><Search size={21}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Ask about a herb, plant part, property, or formulation..." aria-label="Search about a herb, plant part, property, or formulation" data-testid="input-search"/><button type="submit" className="button button-primary" disabled={!query.trim() || loading}>{loading ? "Searching…" : "Search"} <ArrowRight size={15}/></button></form>
@@ -380,6 +403,15 @@ function RecommendationsPage() {
   </>;
 }
 
+function refSource(ref: any): string {
+  if (ref.authors?.length) return ref.authors.join(", ");
+  const t = String(ref.title || "").toLowerCase();
+  if (t.startsWith("kew")) return "Royal Botanic Gardens, Kew (online plant database)";
+  if (ref.category === "Government health resource" || t.includes("nccih")) return "NCCIH, U.S. National Institutes of Health";
+  return "Source lead (not yet verified)";
+}
+function refHerb(ref: any) { return ref.herbId ? herbs.find((h) => h.id === ref.herbId) : undefined; }
+
 function EvidencePage() {
   const [evidence, setEvidence] = useState<Awaited<ReturnType<typeof getEvidence>>>([]); const [safety, setSafety] = useState<Awaited<ReturnType<typeof getSafetyInformation>>>([]); const [filter, setFilter] = useState("");
   useEffect(() => { Promise.all([getEvidence(), getSafetyInformation()]).then(([refs, records]) => { setEvidence(refs); setSafety(records); }); }, []);
@@ -387,7 +419,7 @@ function EvidencePage() {
   return <><PageMeta title="Evidence & safety" description="Understand reference availability and limitations of this educational project."/><PageIntro eyebrow="Read with care" title="Evidence deserves context." description="Clear provenance matters. This page distinguishes traditional knowledge from scientific research, and makes gaps visible rather than filling them with assumptions."/>
     <div className="evidence-callout"><div className="callout-mark"><ShieldCheck size={23}/></div><div><p className="eyebrow">Educational disclaimer</p><h2>HERBORA AI is not medical advice.</h2><p>This platform is for educational and research purposes. It does not replace professional medical advice, diagnosis, or treatment. Herb identification may be uncertain, and absence of a listed interaction does not establish safety.</p></div></div>
     <div className="evidence-columns"><section className="evidence-panel"><span className="evidence-number">01</span><BookOpen size={21}/><p className="eyebrow">Traditional knowledge</p><h2>A cultural and historical record.</h2><p>Traditional-use notes describe knowledge traditions as attributed in the herb records. They do not establish clinical efficacy, dosage or safety.</p><div className="evidence-rule"/><span className="evidence-state">Traditional-use notes are preliminary</span></section><section className="evidence-panel evidence-research"><span className="evidence-number">02</span><FlaskConical size={21}/><p className="eyebrow">Scientific research</p><h2>References only when sourced.</h2><p>Research references should include traceable bibliographic details. Each herb lists its source leads (such as Kew, NCCIH and the DIMPSAR paper) where available. These are preliminary and should be verified.</p><div className="evidence-rule"/><span className="evidence-state">{evidence.length} verified references available</span></section></div>
-    <section className="reference-list"><div className="section-heading"><div><p className="eyebrow">Source ledger</p><h2>Reference records</h2></div></div><label className="search-field evidence-search"><Search size={18}/><input value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter research references" placeholder="Search publication, topic, category, or author"/></label>{evidence.length ? filteredEvidence.length ? filteredEvidence.map((ref) => <article key={ref.id} className="reference-entry"><p className="eyebrow">{ref.category} · {ref.topic}</p><h3>{ref.title}</h3><p>{ref.authors?.join(", ") || "Authors not recorded"}{ref.year ? ` · ${ref.year}` : ""}</p>{ref.doi && <p>DOI: {ref.doi}</p>}{ref.sourceUrl && <a href={ref.sourceUrl} target="_blank" rel="noreferrer" className="under-link">Open source <ArrowRight size={14}/></a>}</article>) : <div className="reference-empty"><Info size={19}/><p>No references match that filter. Try a different title, topic, or author.</p></div> : <div className="reference-empty"><Info size={19}/><p><b>No evidence references supplied.</b><br/>No papers, authors, DOIs or clinical outcomes are shown because none are included in the dataset.</p></div>}</section>
+    <section className="reference-list"><div className="section-heading"><div><p className="eyebrow">Source ledger</p><h2>Reference records</h2></div></div><label className="search-field evidence-search"><Search size={18}/><input value={filter} onChange={(event) => setFilter(event.target.value)} aria-label="Filter research references" placeholder="Search publication, topic, category, or author"/></label>{evidence.length ? filteredEvidence.length ? filteredEvidence.map((ref) => <article key={ref.id} className="reference-entry"><p className="eyebrow">{ref.category} · {ref.topic}</p><h3>{ref.title}</h3><p><b>Source:</b> {refSource(ref)}{ref.year ? ` · ${ref.year}` : ""}</p>{refHerb(ref) && <p><b>Herb:</b> <Link href={`/herbs/${refHerb(ref)!.id}`} className="under-link">{refHerb(ref)!.commonName}</Link> <i>({refHerb(ref)!.botanicalName})</i></p>}{ref.doi && <p>DOI: {ref.doi}</p>}{ref.sourceUrl && <a href={ref.sourceUrl} target="_blank" rel="noreferrer" className="under-link">Open source <ArrowRight size={14}/></a>}</article>) : <div className="reference-empty"><Info size={19}/><p>No references match that filter. Try a different title, topic, or author.</p></div> : <div className="reference-empty"><Info size={19}/><p><b>No evidence references supplied.</b><br/>No papers, authors, DOIs or clinical outcomes are shown because none are included in the dataset.</p></div>}</section>
     <section className="safety-section"><div><p className="eyebrow">Safety ledger</p><h2>Absence of a note is not assurance.</h2><p>Safety records are included only when source-linked data exists. This library has {safety.length} safety note{ safety.length === 1 ? "" : "s" }. Blank records do not imply that an herb is safe or free of interactions.</p></div><ShieldCheck size={24}/></section>
   </>;
 }
@@ -405,8 +437,64 @@ function AboutPage() {
 function NotFound() { return <><PageMeta title="Page not found" description="The requested HERBORA page could not be found."/><div className="not-found"><span className="eyebrow">404 · off the path</span><h1>This page isn't<br/><em>on the map.</em></h1><p>It may have moved, or it may never have been recorded.</p><Link href="/" className="button button-primary"><ArrowLeft size={16}/> Return to overview</Link></div></>; }
 
 function RoutedErrorBoundary({ children }: { children: ReactNode }) { const [location] = useLocation(); return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>; }
-function SignInPage() { return <><PageMeta title="Sign in" description="Sign in to your HERBORA AI learning account."/><section className="auth-page"><div className="auth-story"><div><p className="eyebrow">Welcome back to HERBORA AI</p><h1>Continue exploring botanical knowledge.</h1><p>Sign in to keep a local reading list of herb records on this device. Your search and study remain grounded in the available evidence.</p></div><div className="hero-footnote"><span>Learning reference · not medical advice</span></div></div><div className="auth-form-wrap"><SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} /><Link className="auth-forgot-link" href="/forgot-password">Forgot your password?</Link></div></section></>; }
-function SignUpPage() { return <><PageMeta title="Create account" description="Create a HERBORA AI account with Clerk."/><section className="auth-page"><div className="auth-story"><div><p className="eyebrow">Your herb library account</p><h1>Create your HERBORA account.</h1><p>Use your account to keep saved herb bookmarks on this device. Authentication is handled by Clerk; HERBORA never stores your password.</p></div><div className="hero-footnote"><span>Evidence boundaries stay visible</span></div></div><div className="auth-form-wrap"><SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} /></div></section></>; }
+function SignInPage() {
+  return (
+    <>
+      <PageMeta title="Sign in" description="Sign in to your HERBORA AI learning account." />
+      <div className="auth-centered-screen">
+        <div className="auth-ambient-glow" />
+        <div className="auth-brand-header">
+          <Link href="/" className="auth-brand-logo">
+            <span className="auth-brand-icon"><Sprout size={26} /></span>
+            <span className="auth-brand-title">HERBORA AI</span>
+          </Link>
+          <span className="auth-brand-badge">Ayurvedic Botanical Intelligence</span>
+        </div>
+        <div className="auth-glass-container">
+          <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
+          <div className="auth-card-links">
+            <Link className="auth-forgot-link" href="/forgot-password">
+              Forgot your password?
+            </Link>
+          </div>
+        </div>
+        <div className="auth-bottom-nav">
+          <Link href="/herbs" className="auth-back-link">
+            <ArrowLeft size={15} /> Return to herb library
+          </Link>
+          <p className="auth-footnote">Educational Reference · Academic Research Project</p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function SignUpPage() {
+  return (
+    <>
+      <PageMeta title="Create account" description="Create a HERBORA AI account with Clerk." />
+      <div className="auth-centered-screen">
+        <div className="auth-ambient-glow" />
+        <div className="auth-brand-header">
+          <Link href="/" className="auth-brand-logo">
+            <span className="auth-brand-icon"><Sprout size={26} /></span>
+            <span className="auth-brand-title">HERBORA AI</span>
+          </Link>
+          <span className="auth-brand-badge">Create Academic Account</span>
+        </div>
+        <div className="auth-glass-container">
+          <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />
+        </div>
+        <div className="auth-bottom-nav">
+          <Link href="/herbs" className="auth-back-link">
+            <ArrowLeft size={15} /> Return to herb library
+          </Link>
+          <p className="auth-footnote">Educational Reference · Academic Research Project</p>
+        </div>
+      </div>
+    </>
+  );
+}
 function LoginAlias() { return <Redirect to="/sign-in"/>; }
 function SignupAlias() { return <Redirect to="/sign-up"/>; }
 
@@ -492,34 +580,52 @@ function ForgotPasswordPage() {
   };
 
   if (!isLoaded) return <div className="skeleton-page" aria-label="Loading password reset"><div/><div/><div/></div>;
-  return <><PageMeta title="Reset password" description="Reset a HERBORA AI account password through Clerk's secure email-code flow."/><section className="auth-page">
-    <div className="auth-story"><div><p className="eyebrow">Account access</p><h1>{step === "done" ? "Back to your account." : "Reset your password."}</h1><p>Clerk handles this account recovery flow. HERBORA does not store your password or reset code.</p></div><div className="hero-footnote"><span>Account security managed by Clerk</span></div></div>
-    <div className="auth-form-wrap"><section className="reset-card">
-      <p className="eyebrow">Password recovery</p>
-      <h2>{step === "email" ? "Request a reset code" : step === "code" ? "Check your email" : step === "password" ? "Choose a new password" : "Password reset complete"}</h2>
-      {notice && <p className="account-success" role="status">{notice}</p>}
-      {error && <p className="account-error" role="alert">{error}</p>}
-      {step === "email" && <form className="account-form" onSubmit={(event) => void requestCode(event)}>
-        <label htmlFor="reset-email">Email address</label><input className="account-input" id="reset-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} data-testid="input-reset-email"/>
-        <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Sending…" : "Send reset code"} <ArrowRight size={16}/></button>
-      </form>}
-      {step === "code" && <form className="account-form" onSubmit={(event) => void verifyCode(event)}>
-        <p className="account-help">Enter the code sent to {email}.</p>
-        <label htmlFor="reset-code">Email verification code</label><input className="account-input" id="reset-code" inputMode="numeric" autoComplete="one-time-code" required maxLength={12} value={code} onChange={(event) => setCode(event.target.value)} data-testid="input-reset-code"/>
-        <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Verifying…" : "Verify code"} <ArrowRight size={16}/></button>
-        <button type="button" className="text-link" onClick={() => { setStep("email"); setCode(""); setNotice(""); setError(""); }}>Use another email</button>
-      </form>}
-      {step === "password" && <form className="account-form" onSubmit={(event) => void updatePassword(event)}>
-        <label htmlFor="reset-password">New password</label><input className="account-input" id="reset-password" type="password" autoComplete="new-password" required value={password} onChange={(event) => setPassword(event.target.value)} data-testid="input-new-password"/>
-        <label htmlFor="reset-confirmation">Confirm new password</label><input className="account-input" id="reset-confirmation" type="password" autoComplete="new-password" required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} data-testid="input-confirm-new-password"/>
-        <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Updating…" : "Update password"} <Check size={16}/></button>
-      </form>}
-      {step === "done" && <div className="reset-complete"><Check size={23}/><Link href="/sign-in" className="button button-primary" data-testid="link-reset-sign-in">Return to sign in <ArrowRight size={16}/></Link></div>}
-      {step !== "done" && <Link href="/sign-in" className="reset-back" data-testid="link-reset-back">Back to sign in <ArrowRight size={14}/></Link>}
-    </section></div>
-  </section></>;
+  return (
+    <>
+      <PageMeta title="Reset password" description="Reset a HERBORA AI account password through Clerk's secure email-code flow." />
+      <div className="auth-centered-screen">
+        <div className="auth-ambient-glow" />
+        <div className="auth-brand-header">
+          <Link href="/" className="auth-brand-logo">
+            <span className="auth-brand-icon"><Sprout size={26} /></span>
+            <span className="auth-brand-title">HERBORA AI</span>
+          </Link>
+          <span className="auth-brand-badge">Password Recovery</span>
+        </div>
+        <div className="auth-glass-container">
+          <section className="reset-card">
+            <h2>{step === "email" ? "Request a reset code" : step === "code" ? "Check your email" : step === "password" ? "Choose a new password" : "Password reset complete"}</h2>
+            {notice && <p className="account-success" role="status">{notice}</p>}
+            {error && <p className="account-error" role="alert">{error}</p>}
+            {step === "email" && <form className="account-form" onSubmit={(event) => void requestCode(event)}>
+              <label htmlFor="reset-email">Email address</label><input className="account-input" id="reset-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} data-testid="input-reset-email"/>
+              <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Sending…" : "Send reset code"} <ArrowRight size={16}/></button>
+            </form>}
+            {step === "code" && <form className="account-form" onSubmit={(event) => void verifyCode(event)}>
+              <p className="account-help">Enter the code sent to {email}.</p>
+              <label htmlFor="reset-code">Email verification code</label><input className="account-input" id="reset-code" inputMode="numeric" autoComplete="one-time-code" required maxLength={12} value={code} onChange={(event) => setCode(event.target.value)} data-testid="input-reset-code"/>
+              <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Verifying…" : "Verify code"} <ArrowRight size={16}/></button>
+              <button type="button" className="text-link" onClick={() => { setStep("email"); setCode(""); setNotice(""); setError(""); }}>Use another email</button>
+            </form>}
+            {step === "password" && <form className="account-form" onSubmit={(event) => void updatePassword(event)}>
+              <label htmlFor="reset-password">New password</label><input className="account-input" id="reset-password" type="password" autoComplete="new-password" required value={password} onChange={(event) => setPassword(event.target.value)} data-testid="input-new-password"/>
+              <label htmlFor="reset-confirmation">Confirm new password</label><input className="account-input" id="reset-confirmation" type="password" autoComplete="new-password" required value={confirmation} onChange={(event) => setConfirmation(event.target.value)} data-testid="input-confirm-new-password"/>
+              <button type="submit" className="button button-primary" disabled={busy}>{busy ? "Updating…" : "Update password"} <Check size={16}/></button>
+            </form>}
+            {step === "done" && <div className="reset-complete"><Check size={23}/><Link href="/sign-in" className="button button-primary" data-testid="link-reset-sign-in">Return to sign in <ArrowRight size={16}/></Link></div>}
+            {step !== "done" && <div className="auth-card-links"><Link href="/sign-in" className="auth-forgot-link" data-testid="link-reset-back"><ArrowLeft size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: 4 }} />Back to sign in</Link></div>}
+          </section>
+        </div>
+        <div className="auth-bottom-nav">
+          <Link href="/herbs" className="auth-back-link">
+            <ArrowLeft size={15} /> Return to herb library
+          </Link>
+          <p className="auth-footnote">Educational Reference · Academic Research Project</p>
+        </div>
+      </div>
+    </>
+  );
 }
-
 function Router() {
   return <RoutedErrorBoundary><Shell><Switch>
     <Route path="/" component={Overview}/><Route path="/identify" component={IdentifyPage}/><Route path="/herbs" component={LibraryPage}/><Route path="/herbs/:id" component={HerbProfilePage}/>

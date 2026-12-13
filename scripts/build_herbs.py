@@ -1,4 +1,4 @@
-"""
+﻿"""
 Herbora: herbs.csv -> herbs.generated.ts (+ photos in public/herbs/)
 
 Chalane ka tarika (repo root se):
@@ -109,9 +109,9 @@ META = {
 
 # Wikipedia page title / short botanical name overrides (jahan pehle do shabd galat page de dein)
 WIKI_TITLE = {"Kohlrabi": "Kohlrabi", "Rose": "Rose", "Pumpkin": "Cucurbita moschata", "Spinach1": "Spinach", "Palak(Spinach)": "Spinach"}
-SCI_SHORT = {"Kohlrabi": "Brassica oleracea var. gongylodes", "Rose": "Rosa spp."}
+SCI_SHORT = {"Kohlrabi": "Brassica oleracea var. gongylodes", "Rose": "Rosa spp.", "Badipala": "Wrightia tinctoria", "Chakte": "Albizia amara", "Kasambruga": "Schleichera oleosa"}
 
-UNKNOWN = {"Badipala", "Chakte", "Kasambruga"}  # DIMPSAR paper me botanical naam nahi diya
+UNKNOWN = set()  # DIMPSAR paper me botanical naam nahi diya
 
 NCCIH = {"Aloevera": "aloe-vera", "Ginger": "ginger", "Turmeric": "turmeric"}
 

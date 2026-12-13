@@ -1,0 +1,262 @@
+.hdp {
+  margin: 28px 0;
+  padding: 24px;
+  border: 1px solid rgba(120, 120, 120, 0.25);
+  border-radius: 16px;
+  background: rgba(120, 160, 120, 0.06);
+  color: #244538;
+}
+
+.hdp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.hdp-bar h2 {
+  margin: 2px 0 0;
+  color: #123d2b;
+}
+.hdp-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5f7a68;
+  opacity: 0.85;
+}
+.hdp-lang {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+  color: #40574a;
+}
+.hdp-lang select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfdccf;
+  background: #ffffff;
+  color: #123d2b;
+  font-size: 14px;
+  cursor: pointer;
+}
+.hdp-block {
+  margin-top: 20px;
+}
+.hdp-block h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #123d2b;
+}
+.hdp-block p {
+  line-height: 1.7;
+  margin: 0 0 8px;
+  color: #384d41;
+}
+.hdp-block ul {
+  margin: 0;
+  padding-inline-start: 20px;
+  line-height: 1.7;
+  color: #384d41;
+}
+.hdp-block li {
+  margin-bottom: 6px;
+}
+.hdp-block b {
+  color: #123d2b;
+}
+.hdp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.hdp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid rgba(120, 120, 120, 0.25);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.6);
+  color: #384d41;
+}
+.hdp-card b {
+  color: #123d2b;
+}
+.hdp-card span {
+  color: #495e52;
+}
+.hdp-warn {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(220, 150, 40, 0.12);
+  border: 1px solid rgba(220, 150, 40, 0.3);
+}
+.hdp-warn h3 {
+  color: #935d10;
+}
+.hdp-warn li {
+  color: #63430c;
+}
+.hdp-note {
+  font-size: 12.5px;
+  color: #667c6e;
+  margin: 10px 0 0;
+}
+.hdp-err {
+  color: #b3261e;
+  opacity: 1;
+}
+.hdp-papers {
+  margin: 0;
+  padding-inline-start: 22px;
+  line-height: 1.6;
+  color: #384d41;
+}
+.hdp-papers li {
+  margin-bottom: 10px;
+}
+.hdp-papers b {
+  color: #123d2b;
+}
+.hdp-paper-links {
+  font-size: 13px;
+  color: #5f7a68;
+}
+.hdp-paper-links a {
+  color: #1b7a4b;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   DARK MODE FOR HERB DETAIL PANEL (.hdp)
+   ========================================================= */
+html[data-theme="dark"] .hdp,
+.dark .hdp {
+  background: #151e19 !important;
+  border: 1px solid #2e3e35 !important;
+  color: #c8dcd0 !important;
+}
+
+html[data-theme="dark"] .hdp-bar h2,
+.dark .hdp-bar h2 {
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-eyebrow,
+.dark .hdp-eyebrow {
+  color: #a4ddbf !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .hdp-lang,
+.dark .hdp-lang {
+  color: #b8cbc0 !important;
+}
+
+html[data-theme="dark"] .hdp-lang select,
+.dark .hdp-lang select {
+  background: #101613 !important;
+  border-color: #35443c !important;
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-lang select option,
+.dark .hdp-lang select option {
+  background: #16201b !important;
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-block h3,
+.dark .hdp-block h3 {
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-block p,
+.dark .hdp-block p,
+html[data-theme="dark"] .hdp-block ul,
+.dark .hdp-block ul,
+html[data-theme="dark"] .hdp-block li,
+.dark .hdp-block li {
+  color: #b8cbc0 !important;
+}
+
+html[data-theme="dark"] .hdp-block b,
+.dark .hdp-block b {
+  color: #d8eee2 !important;
+}
+
+html[data-theme="dark"] .hdp-grid,
+.dark .hdp-grid {
+  gap: 12px;
+}
+
+html[data-theme="dark"] .hdp-card,
+.dark .hdp-card {
+  background: #101613 !important;
+  border-color: #2b3932 !important;
+  color: #b8cbc0 !important;
+}
+
+html[data-theme="dark"] .hdp-card b,
+.dark .hdp-card b {
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-card span,
+.dark .hdp-card span {
+  color: #a6b8ad !important;
+}
+
+html[data-theme="dark"] .hdp-warn,
+.dark .hdp-warn {
+  background: rgba(220, 150, 40, 0.16) !important;
+  border: 1px solid rgba(220, 150, 40, 0.35) !important;
+}
+
+html[data-theme="dark"] .hdp-warn h3,
+.dark .hdp-warn h3 {
+  color: #f3ca85 !important;
+}
+
+html[data-theme="dark"] .hdp-warn li,
+.dark .hdp-warn li {
+  color: #dfceb8 !important;
+}
+
+html[data-theme="dark"] .hdp-note,
+.dark .hdp-note {
+  color: #92a498 !important;
+}
+
+html[data-theme="dark"] .hdp-err,
+.dark .hdp-err {
+  color: #f87171 !important;
+}
+
+html[data-theme="dark"] .hdp-papers,
+.dark .hdp-papers,
+html[data-theme="dark"] .hdp-papers li,
+.dark .hdp-papers li {
+  color: #b8cbc0 !important;
+}
+
+html[data-theme="dark"] .hdp-papers b,
+.dark .hdp-papers b {
+  color: #c2e8d8 !important;
+}
+
+html[data-theme="dark"] .hdp-paper-links,
+.dark .hdp-paper-links {
+  color: #9cb1a4 !important;
+}
+
+html[data-theme="dark"] .hdp-paper-links a,
+.dark .hdp-paper-links a {
+  color: #a4ddbf !important;
+}

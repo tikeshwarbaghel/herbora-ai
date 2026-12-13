@@ -35,8 +35,15 @@ herbs_df = (
 )
 
 
+LABEL_ALIASES = {
+    "Ganigale": "Ekka",
+    "Spinach1": "Palak(Spinach)",
+}
+
+
 def get_herb_info(label: str) -> dict:
-    match = herbs_df[herbs_df["class_label"].str.strip().str.casefold() == label.strip().casefold()]
+    canonical = LABEL_ALIASES.get(label, label)
+    match = herbs_df[herbs_df["class_label"].str.strip().str.casefold() == canonical.strip().casefold()]
     if match.empty:
         return {}
     row = match.iloc[0].to_dict()
@@ -90,10 +97,15 @@ async def predict(request: Request):
     ]
     best = top3[0]
 
+    canonical_pred = LABEL_ALIASES.get(best["label"], best["label"])
+
     return {
-        "predicted_plant": best["label"],
+        "predicted_plant": canonical_pred,
         "confidence_percent": best["confidence"],
         "low_confidence": best["label"] == "Not_a_plant" or best["confidence"] < THRESHOLD * 100,
-        "top3": top3,
+        "top3": [
+            {"label": LABEL_ALIASES.get(t["label"], t["label"]), "confidence": t["confidence"]}
+            for t in top3
+        ],
         "herbal_information": get_herb_info(best["label"]),
     }

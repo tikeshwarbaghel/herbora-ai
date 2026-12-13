@@ -64,3 +64,24 @@ ml-service/venv2/
 *.bak
 *.bak*
 herbora_library_update/
+
+# Local training & test datasets (large files)
+herb_test/
+herb_test_v4/
+herb_train/
+ml-service/v4_out/
+*backup*
+ml-service/*.png
+ml-service/*check*
+patch_*.py
+artifacts/herbora-ai/patch_*.py
+
+.env
+.env.*
+ml-service/venv2/
+venv*/
+__pycache__/
+herb_train/
+herb_test/photos/
+ml-service/v4_out/
+*.bak_ashoka

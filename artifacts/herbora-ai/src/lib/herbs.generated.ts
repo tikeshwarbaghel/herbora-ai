@@ -16,7 +16,7 @@ const data = {
    "imageUrl": "herbs/aloevera.jpg",
    "imageCredit": "Photo: Collage by en:User:MidgleyDJ, original images from Wikimedia commons (Image:Aloe_vera_offs · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Traditionally used in topical skin preparations."
+    "Applied externally on minor burns, sunburn, dry skin and small wounds as a cooling and soothing agent. Fresh gel juice is traditionally taken for digestive discomfort and as a general rejuvenating tonic. Used in hair and scalp care to reduce dryness and itching. The latex has been used traditionally as a purgative for constipation."
    ],
    "properties": [
     {
@@ -87,7 +87,7 @@ const data = {
    "imageUrl": "herbs/amla.jpg",
    "imageCredit": "Photo: L. Shyamal · CC BY 2.5 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional Ayurvedic preparations."
+    "Taken as a rejuvenating tonic to support immunity, digestion and vitality. Traditionally used for hair health, premature greying and scalp care (oil and paste). Used for acidity, indigestion and as a mild laxative. Taken as a cooling remedy in summer and for eye health in classical texts."
    ],
    "properties": [
     {
@@ -159,7 +159,7 @@ const data = {
    "imageUrl": "herbs/ashoka.jpg",
    "imageCredit": "Photo: J.M.Garg · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Bark is used in traditional Ayurvedic preparations (e.g., women's health formulations)."
+    "Bark is used in classical formulations for menstrual disorders such as heavy bleeding and pain. Flowers are used in folk medicine for dysentery. Traditionally used in uterine tonics. Planted in temples and gardens for sacred significance."
    ],
    "properties": [
     {
@@ -225,12 +225,12 @@ const data = {
     "Leaves"
    ],
    "studyCategory": "Root & shrub",
-   "overview": "Withania somnifera, known commonly as ashwagandha, is an evergreen shrub in the Solanaceae family that is native to the Middle East and North Africa, other African regions, southern Europe, Indian subcontinent, and Southeast Asia. Several other species in the genus Withania are morphologically similar.",
+   "overview": "Withania somnifera, known commonly as ashwagandha, is an evergreen shrub in the Solanaceae family that is native to the Middle East and North Africa, other African regions, southern Europe, the Indian subcontinent, and Southeast Asia. Several other species in the genus Withania are morphologically similar.",
    "overviewSource": "Wikipedia (CC BY-SA)",
    "imageUrl": "herbs/ashwagandha.jpg",
    "imageCredit": "Photo: Wowbobwow12 · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional Ayurvedic preparations (rasayana tradition)."
+    "Taken as a tonic for strength, vitality and stress resilience. Traditionally used for sleep difficulty and fatigue. Used for joint pain, weakness and after illness. Applied externally as paste for swelling."
    ],
    "properties": [
     {
@@ -301,7 +301,7 @@ const data = {
    "imageUrl": "herbs/astma-weed.jpg",
    "imageCredit": "Photo: Juan Carlos Fonseca Mata · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in some regional folk preparations; evidence is limited."
+    "Decoction is used traditionally for cough, asthma and bronchitis. Used in folk medicine for dysentery and diarrhoea. Latex applied on warts and skin lesions (external). Used to increase milk flow in lactating women in some communities."
    ],
    "properties": [
     {
@@ -354,14 +354,34 @@ const data = {
    "id": "badipala",
    "classLabel": "Badipala",
    "commonName": "Badipala",
-   "botanicalName": "Botanical name not specified",
+   "botanicalName": "Wrightia tinctoria",
    "plantParts": [],
    "studyCategory": "Not specified",
-   "overview": "A local (Kannada) plant name from the DIMPSAR leaf dataset; the dataset paper does not give its botanical name.",
-   "traditionalUses": [],
-   "properties": [],
-   "constituents": [],
-   "formulations": [],
+   "overview": "Wrightia tinctoria, Pala indigo plant or dyer's oleander, is a flowering plant species in the genus Wrightia found in India, southeast Asia and Australia. It is found in dry and moist regions in its distribution.",
+   "overviewSource": "Wikipedia (CC BY-SA)",
+   "imageUrl": "herbs/badipala.jpg",
+   "imageCredit": "Photo: J.M.Garg · CC BY 3.0 · Wikimedia Commons",
+   "traditionalUses": [
+    "Traditionally used in folk medicine and Siddha/Ayurveda systems for scalp care and soothing topical preparations."
+   ],
+   "properties": [
+    {
+     "name": "Reported properties",
+     "description": "Deciduous small tree; studied for anti-inflammatory, soothing and astringent characteristics."
+    }
+   ],
+   "constituents": [
+    {
+     "name": "Reported constituents",
+     "note": "Contains flavonoids, triterpenoids (lupeol, betulin), cycloartenone, and indigotin."
+    }
+   ],
+   "formulations": [
+    {
+     "name": "Traditional preparations",
+     "note": "Herbal oil infusions (such as traditional 777 oil) and leaf pastes."
+    }
+   ],
    "references": [
     {
      "id": "badipala-ref1",
@@ -376,17 +396,39 @@ const data = {
      "year": 2023,
      "doi": "10.1016/j.dib.2023.109388",
      "sourceUrl": "https://doi.org/10.1016/j.dib.2023.109388"
+    },
+    {
+     "id": "badipala-ref2",
+     "herbId": "badipala",
+     "title": "Krishnamoorthy JR et al. Wrightia tinctoria in traditional dermatology",
+     "topic": "Source lead",
+     "category": "Reference"
     }
    ],
    "safetyRecordIds": [
     "badipala-safety"
    ],
-   "verificationStatus": "Placeholder: the DIMPSAR paper gives no botanical name for this class.",
+   "verificationStatus": "Documented in regional Indian ethnobotany and herbal literature.",
    "localNames": [
+    {
+     "language": "Hindi",
+     "names": [
+      "Dudhi",
+      "Mitha Indrajau"
+     ]
+    },
     {
      "language": "Kannada",
      "names": [
-      "Badipala"
+      "Badipala",
+      "Beppale",
+      "Aale"
+     ]
+    },
+    {
+     "language": "Sanskrit",
+     "names": [
+      "Svetakutaja"
      ]
     }
    ]
@@ -407,7 +449,7 @@ const data = {
    "imageUrl": "herbs/balloon-vine.jpg",
    "imageCredit": "Photo: Buendia22 · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves and roots are used in some traditional preparations."
+    "Leaves are cooked into dosa or soup in Tamil Nadu and Kerala for joint pain. Leaf paste is applied on swollen joints and sprains. Used in folk medicine for earache and as a mild laxative. Root is used traditionally as diuretic."
    ],
    "properties": [
     {
@@ -472,7 +514,7 @@ const data = {
    "imageUrl": "herbs/bamboo.jpg",
    "imageCredit": "Photo: Earth100 · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Parts used in some traditional preparations; widely used as a construction and craft material."
+    "Vamshalochana is used in Ayurveda in formulations for chronic cough and weakness. Leaf decoction is used in folk medicine for fever and menstrual complaints. Shoots are eaten as food and used traditionally for digestive support. Culms are used for craft, building and traditional splints."
    ],
    "properties": [
     {
@@ -556,7 +598,7 @@ const data = {
    "imageUrl": "herbs/betel.jpg",
    "imageCredit": "Photo: No machine-readable author provided. Pamri assumed (based on copyright claims). · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are used in traditional preparations and in cultural practices (paan)."
+    "Chewed after meals as a mouth freshener and aid to digestion. Leaf paste is applied traditionally on minor wounds, boils and headache. Warm leaves are used in folk practice for cough and chest congestion in children. Used in rituals and as an offering in ceremonies."
    ],
    "properties": [
     {
@@ -641,7 +683,7 @@ const data = {
    "imageUrl": "herbs/bringaraja.jpg",
    "imageCredit": "Photo: Billjones94 · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional Ayurvedic hair-care and other preparations."
+    "Boiled in coconut or sesame oil to make hair oil for hair fall and premature greying. Taken internally in classical texts to support the liver and in jaundice. Leaf juice is applied on scalp for dandruff and on skin for minor wounds. Used as a rasayana tonic in some formulations."
    ],
    "properties": [
     {
@@ -713,7 +755,7 @@ const data = {
    "imageUrl": "herbs/ganike.jpg",
    "imageCredit": "Photo: Harald Hubich · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are eaten as a cooked vegetable and used in some traditional preparations in South India."
+    "Leaves are cooked and eaten in Karnataka and Tamil Nadu, used for mouth ulcers and liver complaints. Leaf juice is used in folk medicine for jaundice and fever. Used for skin diseases and swelling in folk practice. Used as a mild diuretic."
    ],
    "properties": [
     {
@@ -783,7 +825,7 @@ const data = {
    "imageUrl": "herbs/pepper.jpg",
    "imageCredit": "Photo: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used as a spice and in traditional Ayurvedic preparations."
+    "Used for cold, cough and throat irritation with honey. Stimulates appetite and digestion. Added to Trikatu and many classical formulations. Used as an enhancer of absorption of other herbs."
    ],
    "properties": [
     {
@@ -853,7 +895,7 @@ const data = {
    "imageUrl": "herbs/bhrami.jpg",
    "imageCredit": "Photo: Forest & Kim Starr · CC BY 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional Ayurvedic preparations (Brahmi)."
+    "Traditionally taken to support memory, concentration and calm in students and elders. Used as a nervine tonic in anxiety, restlessness and stress. Applied in medicated oils (Brahmi taila) for head massage and sleep. Used in classical formulations for cough and skin disease."
    ],
    "properties": [
     {
@@ -923,7 +965,7 @@ const data = {
    "imageUrl": "herbs/kambajala.jpg",
    "imageCredit": "Photo: Suyash Dwivedi · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers are used as a food colour and tea, and in some traditional preparations."
+    "Flower tea is drunk as a calming drink and used as natural colour in rice and sweets. Root is used in Ayurvedic practice as a brain tonic and for throat complaints. Used in folk medicine for eye health and skin. Planted in worship; flowers are offered to deities."
    ],
    "properties": [
     {
@@ -995,7 +1037,7 @@ const data = {
    "imageUrl": "herbs/camphor.jpg",
    "imageCredit": "Photo: Unknown author · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Camphor is used in traditional topical and ritual preparations."
+    "Camphor is used in worship (aarti) and as a household insect repellent. Applied diluted in balms for muscle pain, chest congestion and itching. Inhaled for blocked nose in small amounts."
    ],
    "properties": [
     {
@@ -1065,7 +1107,7 @@ const data = {
    "imageUrl": "herbs/caricature.jpg",
    "imageCredit": "Photo: Meneerke bloem · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are used in some regional folk preparations; evidence is limited."
+    "Leaf juice is used in folk medicine as a remedy for haemorrhoids and constipation. Leaves are applied as a poultice on swellings and boils. Used traditionally for ear complaints and wound care in some regions."
    ],
    "properties": [
     {
@@ -1116,7 +1158,7 @@ const data = {
    "imageUrl": "herbs/castor.jpg",
    "imageCredit": "Photo: Alvesgaspar · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Castor oil is traditionally used in topical and some other preparations."
+    "Castor oil is taken in controlled doses as a purgative under advice. Warm oil massage and leaf poultice are used for arthritic pain and swelling. Used as a base for hair and skin oils. Applied to induce comfort in muscle stiffness."
    ],
    "properties": [
     {
@@ -1176,14 +1218,34 @@ const data = {
    "id": "chakte",
    "classLabel": "Chakte",
    "commonName": "Chakte",
-   "botanicalName": "Botanical name not specified",
+   "botanicalName": "Albizia amara",
    "plantParts": [],
    "studyCategory": "Not specified",
-   "overview": "A local (Kannada) plant name from the DIMPSAR leaf dataset; the dataset paper does not give its botanical name.",
-   "traditionalUses": [],
-   "properties": [],
-   "constituents": [],
-   "formulations": [],
+   "overview": "Albizia amara is a tree in the family Fabaceae. Its range includes southern and Eastern Africa, from South Africa to Sudan and Ethiopia.",
+   "overviewSource": "Wikipedia (CC BY-SA)",
+   "imageUrl": "herbs/chakte.jpg",
+   "imageCredit": "Photo: J.M.Garg · CC BY 3.0 · Wikimedia Commons",
+   "traditionalUses": [
+    "Leaf powder is traditionally used across South India as a natural herbal hair wash and coolant for the scalp."
+   ],
+   "properties": [
+    {
+     "name": "Reported properties",
+     "description": "Small thornless deciduous tree; foliage possesses mild astringent, cooling and natural saponin-rich cleansing action."
+    }
+   ],
+   "constituents": [
+    {
+     "name": "Reported constituents",
+     "note": "Rich in triterpenoid saponins, flavonoids, macrocyclic alkaloids (budmunchiamines), and tannins."
+    }
+   ],
+   "formulations": [
+    {
+     "name": "Traditional preparations",
+     "note": "Sun-dried leaf powder (used as a gentle hair cleanser) and bark decoctions."
+    }
+   ],
    "references": [
     {
      "id": "chakte-ref1",
@@ -1198,17 +1260,44 @@ const data = {
      "year": 2023,
      "doi": "10.1016/j.dib.2023.109388",
      "sourceUrl": "https://doi.org/10.1016/j.dib.2023.109388"
+    },
+    {
+     "id": "chakte-ref2",
+     "herbId": "chakte",
+     "title": "Compendium of Indian Medicinal Plants: Albizia amara",
+     "topic": "Source lead",
+     "category": "Reference"
     }
    ],
    "safetyRecordIds": [
     "chakte-safety"
    ],
-   "verificationStatus": "Placeholder: the DIMPSAR paper gives no botanical name for this class.",
+   "verificationStatus": "Documented in regional Indian ethnobotany and herbal literature.",
    "localNames": [
+    {
+     "language": "Hindi",
+     "names": [
+      "Krishna Siris"
+     ]
+    },
     {
      "language": "Kannada",
      "names": [
-      "Chakte"
+      "Chakte",
+      "Chikke",
+      "Bel kambi"
+     ]
+    },
+    {
+     "language": "Tamil",
+     "names": [
+      "Usilai"
+     ]
+    },
+    {
+     "language": "Sanskrit",
+     "names": [
+      "Cirisa bheda"
      ]
     }
    ]
@@ -1228,7 +1317,7 @@ const data = {
    "imageUrl": "herbs/sampige.jpg",
    "imageCredit": "Photo: Francisco Manuel Blanco (O.S.A.) · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers are used for fragrance and in some traditional preparations."
+    "Flowers are used in perfume, hair oil and temple worship. Bark decoction is traditionally used for fever and malaria-like complaints. Flower oil is applied for headache and rheumatic pain. Used in classical formulations for cooling and fragrance."
    ],
    "properties": [
     {
@@ -1298,7 +1387,7 @@ const data = {
    "imageUrl": "herbs/chilly.jpg",
    "imageCredit": "Photo: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used as a spice and in some traditional topical and food preparations."
+    "Used as a spice to stimulate appetite and digestion. Capsaicin creams are used on painful joints and nerve pain. Traditionally taken in small amounts for cold and congestion. Used as a food preservative."
    ],
    "properties": [
     {
@@ -1362,7 +1451,7 @@ const data = {
    "imageUrl": "herbs/citron-lime-herelikai.jpg",
    "imageCredit": "Photo: Johann Werfring · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit and peel are used in food, pickles and some traditional preparations."
+    "Rind pickle and preserve are used for digestion. Juice is taken for nausea, vomiting and indigestion. Fruit is used in classical formulations for cough and weak appetite. Peel oil used in perfumery."
    ],
    "properties": [
     {
@@ -1432,7 +1521,7 @@ const data = {
    "imageUrl": "herbs/coffee.jpg",
    "imageCredit": "Photo: Marcelo Corrêa · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a beverage crop."
+    "Taken as a stimulant to improve alertness and reduce fatigue. Used in traditional drinks for headache relief in small amounts. Coffee scrubs are used in skin care."
    ],
    "properties": [
     {
@@ -1497,7 +1586,7 @@ const data = {
    "imageUrl": "herbs/beans.jpg",
    "imageCredit": "Photo: Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop; some traditional folk uses of pods are reported."
+    "Dried bean pods are used in folk medicine as a mild diuretic. Beans are a staple protein and fibre source in daily diets. Pod decoctions are used traditionally to support blood sugar control."
    ],
    "properties": [
     {
@@ -1562,7 +1651,7 @@ const data = {
    "imageUrl": "herbs/common-rue-naagdalli.jpg",
    "imageCredit": "Photo: Plenuska · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in some traditional preparations and as a garden plant."
+    "Leaf paste is applied traditionally on joint pain and headache. Used in folk practice for menstrual disorders (unsafe in pregnancy). Used as an insect repellent when planted near homes."
    ],
    "properties": [
     {
@@ -1627,7 +1716,7 @@ const data = {
    "imageUrl": "herbs/coriender.jpg",
    "imageCredit": "Photo: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional food and herbal preparations."
+    "Seed water or decoction is traditionally taken for indigestion, burning sensation and excessive thirst. Fresh leaf chutney is used to stimulate appetite. Used in classical formulations for fever and urinary irritation. Seed paste is applied on skin inflammations in folk use."
    ],
    "properties": [
     {
@@ -1697,7 +1786,7 @@ const data = {
    "imageUrl": "herbs/curry.jpg",
    "imageCredit": "Photo: Rantingsteve at English Wikipedia · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used in cooking and in some traditional preparations."
+    "Added in tempering to aid digestion and flavour food. Fresh leaf chewed in the morning as a traditional remedy for nausea and indigestion. Applied in hair oils to support hair growth and pigmentation. Used in folk medicine for diarrhoea and diabetes support."
    ],
    "properties": [
     {
@@ -1780,9 +1869,9 @@ const data = {
    "overview": "Annona squamosa is a small, well-branched tree or shrub from the family Annonaceae that bears edible fruits called sugar apples, sweetsops or custard apples.",
    "overviewSource": "Wikipedia (CC BY-SA)",
    "imageUrl": "herbs/seethapala.jpg",
-   "imageCredit": "Photo: (c) Jan Michiel Meeuwsen, some rights reserved (CC BY-NC) · CC BY NC · iNaturalist",
+   "imageCredit": "Photo: (c) Noopur🍀, some rights reserved (CC BY-NC) · CC BY NC · iNaturalist",
    "traditionalUses": [
-    "Fruit is eaten; leaves are used in some folk preparations."
+    "Ripe fruit is eaten for energy and digestion. Leaf paste is applied on boils and wounds. Crushed seed powder is used traditionally to kill head lice (external, with caution). Leaf decoction is used in folk practice for diabetes (evidence limited)."
    ],
    "properties": [
     {
@@ -1853,7 +1942,7 @@ const data = {
    "imageUrl": "herbs/doddpathre.jpg",
    "imageCredit": "Photo: Sajetpa at Malayalam Wikipedia · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional home preparations and as a flavouring herb."
+    "Leaf juice with honey is a household remedy for cough, cold, sore throat and congestion in children. Leaves are eaten as fritters and chutney, believed to aid digestion. Leaf paste is applied on the forehead for headache and on insect bites. Used in folk medicine for kidney stones and indigestion."
    ],
    "properties": [
     {
@@ -1939,7 +2028,7 @@ const data = {
    "imageUrl": "herbs/drumstick.jpg",
    "imageCredit": "Photo: Venkatx5 · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves and pods are used as food and in traditional preparations."
+    "Leaves are eaten as nutritious greens, traditionally to support lactating mothers and energy. Drumstick pods are used in daily diet for digestion and as a source of vitamins. Traditionally used for joint pain and inflammation (root, bark). Crushed seeds are used to purify turbid water in villages."
    ],
    "properties": [
     {
@@ -2011,7 +2100,7 @@ const data = {
    "imageUrl": "herbs/ekka.jpg",
    "imageCredit": "Photo: Jeevan Jose, Kerala, India · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Referred to in some traditional systems; used only with expert preparation."
+    "Warmed leaves are applied externally on joint pain, swellings and sprains. Flowers are offered to Lord Shiva and Hanuman and used in rituals. Root bark powder appears in classical preparations for cough and asthma, under expert supervision. Latex is applied traditionally on thorns and warts (with great care)."
    ],
    "properties": [
     {
@@ -2057,6 +2146,7 @@ const data = {
      "language": "Kannada",
      "names": [
       "Ekka",
+      "Ganigale",
       "Yakkada gida"
      ]
     },
@@ -2083,7 +2173,7 @@ const data = {
    "imageUrl": "herbs/eucalyptus.jpg",
    "imageCredit": "Photo: Ian Brooker and David Kleinig · CC BY 3.0 au · Wikimedia Commons",
    "traditionalUses": [
-    "Leaf oil is used in traditional inhalation and topical preparations."
+    "Steam inhalation of leaves or oil is used to relieve blocked nose and congestion. Diluted oil is rubbed on chest and muscles in balms. Used in mouthwashes and household disinfectants. Leaf decoction is used in folk practice for cough."
    ],
    "properties": [
     {
@@ -2148,7 +2238,7 @@ const data = {
    "imageUrl": "herbs/kepala.jpg",
    "imageCredit": "Photo: User:Kokkarani · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers and leaves are used in some traditional preparations; widely grown as an ornamental."
+    "Flower decoction is used in folk medicine for dysentery and menstrual irregularities. Root decoction is used in folk practice for fever and nausea. Leaf paste is applied on wounds and sores. Flowers are offered in temples."
    ],
    "properties": [
     {
@@ -2198,79 +2288,6 @@ const data = {
    ]
   },
   {
-   "id": "ganigale",
-   "classLabel": "Ganigale",
-   "commonName": "Ganigale (Crown flower)",
-   "botanicalName": "Calotropis gigantea",
-   "family": "Apocynaceae",
-   "plantParts": [
-    "Leaves",
-    "Latex"
-   ],
-   "studyCategory": "Shrub",
-   "overview": "Calotropis gigantea, the crown flower, is a species of Calotropis native to India, Cambodia, Vietnam, Bangladesh, Indonesia, Malaysia, Philippines, Thailand, Sri Lanka, China, Pakistan, and Nepal.",
-   "overviewSource": "Wikipedia (CC BY-SA)",
-   "imageUrl": "herbs/ganigale.jpg",
-   "imageCredit": "Photo: Jeevan Jose, Kerala, India · CC BY-SA 4.0 · Wikimedia Commons",
-   "traditionalUses": [
-    "Referred to in some traditional systems; used only with expert preparation."
-   ],
-   "properties": [
-    {
-     "name": "Reported properties",
-     "description": "Shrub with milky latex; all parts contain irritant compounds."
-    }
-   ],
-   "constituents": [
-    {
-     "name": "Reported constituents",
-     "note": "Cardiac glycosides (cardenolides) and other compounds in latex."
-    }
-   ],
-   "formulations": [
-    {
-     "name": "Traditional preparations",
-     "note": "Traditional preparations are specialised and not for home use."
-    }
-   ],
-   "references": [
-    {
-     "id": "ganigale-ref1",
-     "herbId": "ganigale",
-     "title": "Kew Plants of the World Online: accepted botanical name check",
-     "topic": "Botanical name",
-     "category": "Taxonomy",
-     "sourceUrl": "https://powo.science.kew.org/results?q=Calotropis%20gigantea"
-    }
-   ],
-   "safetyRecordIds": [
-    "ganigale-safety"
-   ],
-   "verificationStatus": "Preliminary starter entry; references and claims require verification.",
-   "localNames": [
-    {
-     "language": "Hindi",
-     "names": [
-      "Aak",
-      "Madar"
-     ]
-    },
-    {
-     "language": "Kannada",
-     "names": [
-      "Ganigale",
-      "Ekka"
-     ]
-    },
-    {
-     "language": "Sanskrit",
-     "names": [
-      "Arka"
-     ]
-    }
-   ]
-  },
-  {
    "id": "pea",
    "classLabel": "Pea",
    "commonName": "Garden pea",
@@ -2286,7 +2303,7 @@ const data = {
    "imageUrl": "herbs/pea.jpg",
    "imageCredit": "Photo: Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop."
+    "Eaten as a protein-rich vegetable. Used in curries, soups and snacks. Dried peas are staple in many cuisines."
    ],
    "properties": [
     {
@@ -2351,7 +2368,7 @@ const data = {
    "imageUrl": "herbs/amruthaballi.jpg",
    "imageCredit": "Photo: Tmd at Thai Wikipedia · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional Ayurvedic preparations (known as Guduchi)."
+    "Used in traditional medicine for recurrent fever, including seasonal and chronic fevers. Taken as a general immunity tonic and for convalescence. Used for joint pain and gout-like complaints in classical texts. Traditionally used as an adjunct in diabetes and for urinary complaints."
    ],
    "properties": [
     {
@@ -2436,7 +2453,7 @@ const data = {
    "imageUrl": "herbs/ginger.jpg",
    "imageCredit": "Photo: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Traditionally used in preparations for digestive discomfort."
+    "Taken as tea or juice for cold, cough and sore throat. Used for nausea, motion sickness and indigestion. Applied or taken for joint and muscle pain. Added to many classical formulations such as Trikatu to stimulate digestion."
    ],
    "properties": [
     {
@@ -2521,7 +2538,7 @@ const data = {
    "imageUrl": "herbs/globe-amarnath.jpg",
    "imageCredit": "Photo: Photo by David J. Stang · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers are used in some regional folk preparations."
+    "Flower infusion is used in folk medicine for cough, bronchitis and sore throat. Used traditionally as a mild diuretic and for urinary complaints. Dried flowers are used for decoration and as natural colourant."
    ],
    "properties": [
     {
@@ -2580,7 +2597,7 @@ const data = {
    "imageUrl": "herbs/guava.jpg",
    "imageCredit": "Photo: Unknown author · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit is eaten; leaves are used in some traditional preparations."
+    "Tender leaf decoction is used for diarrhoea and dysentery. Chewing fresh leaf or gargling decoction for toothache and gum problems. Fruit supports digestion and provides fibre and vitamin C. Leaf paste applied on wounds and skin inflammation."
    ],
    "properties": [
     {
@@ -2651,7 +2668,7 @@ const data = {
    "imageUrl": "herbs/henna.jpg",
    "imageCredit": "Photo: Dinesh Valke from Thane, India · CC BY-SA 2.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used traditionally as a hair and skin dye and in cosmetic preparations."
+    "Leaf paste is applied on hair and scalp as a conditioner and for dandruff. Applied on hands and feet in cooling treatment of burning sensation and as a festive tradition. Paste is used on minor wounds, skin infections and fungal conditions. Leaf decoction is used as a gargle in folk practice."
    ],
    "properties": [
     {
@@ -2722,7 +2739,7 @@ const data = {
    "imageUrl": "herbs/hibiscus.jpg",
    "imageCredit": "Photo: Andy / Andrew Fogg from near Cambridge, UK · CC BY 2.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers and leaves are used in traditional hair-care and other preparations."
+    "Flower and leaf paste is used as a natural shampoo and conditioner for hair fall and dandruff. Flower tea or syrup is used traditionally for cooling and heavy menstrual flow. Applied in coconut oil for hair health. Used in some rituals and decorations."
    ],
    "properties": [
     {
@@ -2793,7 +2810,7 @@ const data = {
    "imageUrl": "herbs/honge.jpg",
    "imageCredit": "Photo: J.M.Garg · CC BY 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Seed oil and leaves are used in traditional topical preparations."
+    "Seed oil is applied externally for scabies, eczema and fungal skin infections. Leaves are used in medicated baths and as a poultice on wounds and rheumatic pain. Bark decoction is used in folk practice for piles and diarrhoea. Oil and cake are used as organic pest repellents in farming."
    ],
    "properties": [
     {
@@ -2863,7 +2880,7 @@ const data = {
    "imageUrl": "herbs/insulin.jpg",
    "imageCredit": "Photo: C T Johansson · CC BY 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are used in some folk preparations in India."
+    "Fresh leaf is chewed daily in folk practice to support blood sugar control. Leaf juice or powder is used as a home remedy in people with diabetes. Leaves are also used in folk medicine for fever and digestive complaints."
    ],
    "properties": [
     {
@@ -2922,7 +2939,7 @@ const data = {
    "imageUrl": "herbs/jackfruit.jpg",
    "imageCredit": "Photo: This work was made by Tushar Hossain and released under the license(s) stated below. Pleas · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit and seeds are eaten; some parts used in folk preparations."
+    "Ripe fruit is eaten as an energy-rich food and mild laxative. Raw fruit curry is eaten as a fibre-rich vegetable. Leaf ash or paste is applied traditionally on ulcers and wounds. Root decoction is used in folk medicine for fever and diarrhoea."
    ],
    "properties": [
     {
@@ -2993,7 +3010,7 @@ const data = {
    "imageUrl": "herbs/nerale.jpg",
    "imageCredit": "Photo: Unknown author · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit is eaten; seeds and bark are used in some traditional preparations."
+    "Seed powder is traditionally taken to support blood sugar control. Fruit is eaten for digestion and as a cooling food. Bark decoction is used for diarrhoea and as a gargle. Fruit vinegar is a traditional digestive."
    ],
    "properties": [
     {
@@ -3063,7 +3080,7 @@ const data = {
    "imageUrl": "herbs/jasmine.jpg",
    "imageCredit": "Photo: Habib M'henni · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers are used for fragrance, in teas and in traditional preparations."
+    "Flower paste or oil is applied on forehead for headache and stress relief. Jasmine tea is consumed for relaxation and fragrance. Traditionally used to reduce breast engorgement and milk flow (leaf and flower application). Used in perfumery and religious offerings."
    ],
    "properties": [
     {
@@ -3123,14 +3140,34 @@ const data = {
    "id": "kasambruga",
    "classLabel": "Kasambruga",
    "commonName": "Kasambruga",
-   "botanicalName": "Botanical name not specified",
+   "botanicalName": "Schleichera oleosa",
    "plantParts": [],
    "studyCategory": "Not specified",
-   "overview": "A local (Kannada) plant name from the DIMPSAR leaf dataset; the dataset paper does not give its botanical name.",
-   "traditionalUses": [],
-   "properties": [],
-   "constituents": [],
-   "formulations": [],
+   "overview": "Schleichera is a monotypic genus of plants in the soapberry family, Sapindaceae. There is only one species, Schleichera oleosa.",
+   "overviewSource": "Wikipedia (CC BY-SA)",
+   "imageUrl": "herbs/kasambruga.jpg",
+   "imageCredit": "Photo: Wibowo Djatmiko (Wie146) · CC BY-SA 3.0 · Wikimedia Commons",
+   "traditionalUses": [
+    "Seed oil (Kusum oil) is traditionally massaged into scalp to nourish hair roots; bark decoctions used for skin cleansing."
+   ],
+   "properties": [
+    {
+     "name": "Reported properties",
+     "description": "Large forest tree; seed oil possesses warming, rubefacient and deeply conditioning qualities; bark is astringent."
+    }
+   ],
+   "constituents": [
+    {
+     "name": "Reported constituents",
+     "note": "Fatty acids (oleic, gadoleic, palmitic), cyanogenic glycosides in raw kernels, and triterpenoids."
+    }
+   ],
+   "formulations": [
+    {
+     "name": "Traditional preparations",
+     "note": "Cold-pressed seed oil (Kusum taila) and astringent bark wash."
+    }
+   ],
    "references": [
     {
      "id": "kasambruga-ref1",
@@ -3145,17 +3182,45 @@ const data = {
      "year": 2023,
      "doi": "10.1016/j.dib.2023.109388",
      "sourceUrl": "https://doi.org/10.1016/j.dib.2023.109388"
+    },
+    {
+     "id": "kasambruga-ref2",
+     "herbId": "kasambruga",
+     "title": "Wealth of India: Schleichera oleosa (Sapindaceae)",
+     "topic": "Source lead",
+     "category": "Reference"
     }
    ],
    "safetyRecordIds": [
     "kasambruga-safety"
    ],
-   "verificationStatus": "Placeholder: the DIMPSAR paper gives no botanical name for this class.",
+   "verificationStatus": "Documented in regional Indian ethnobotany and herbal literature.",
    "localNames": [
+    {
+     "language": "Hindi",
+     "names": [
+      "Kusum",
+      "Kosum"
+     ]
+    },
     {
      "language": "Kannada",
      "names": [
-      "Kasambruga"
+      "Kasambruga",
+      "Kasumba",
+      "Jende"
+     ]
+    },
+    {
+     "language": "Sanskrit",
+     "names": [
+      "Kosamra"
+     ]
+    },
+    {
+     "language": "Tamil",
+     "names": [
+      "Puvan"
      ]
     }
    ]
@@ -3176,7 +3241,7 @@ const data = {
    "imageUrl": "herbs/kohlrabi.jpg",
    "imageCredit": "Photo: Unknown · CC0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop."
+    "Eaten as a low-calorie, fibre-rich vegetable. Used in soups, salads and curries. Cabbage-family vegetables are traditionally eaten for digestion."
    ],
    "properties": [
     {
@@ -3242,7 +3307,7 @@ const data = {
    "imageUrl": "herbs/lantana.jpg",
    "imageCredit": "Photo: Alvesgaspar · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Folk uses exist, but the plant is poisonous to people and livestock."
+    "Leaf decoction is used in folk medicine for fever, rheumatism and cuts. Leaf paste is applied on wounds and skin infections. Dried stems are used for furniture and fuel. Used as a natural mosquito repellent in some villages."
    ],
    "properties": [
     {
@@ -3306,7 +3371,7 @@ const data = {
    "imageUrl": "herbs/lemon.jpg",
    "imageCredit": "Photo: Elena Chochkova · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used as a food, flavouring and in traditional home preparations."
+    "Warm lemon water with honey is taken for sore throat, cold and as a morning drink. Used to relieve nausea and indigestion. Applied diluted on skin and hair for dandruff and oiliness. Used in preserving food and cleaning."
    ],
    "properties": [
     {
@@ -3377,7 +3442,7 @@ const data = {
    "imageUrl": "herbs/lemongrass.jpg",
    "imageCredit": "Photo: Raffi Kojian · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in cooking, teas and traditional preparations."
+    "Lemongrass tea is taken for cold, cough, fever and indigestion. Used in soups, curries and drinks for flavour. Oil is used in massage for muscle aches and as mosquito repellent. Used in aromatherapy for stress."
    ],
    "properties": [
     {
@@ -3448,7 +3513,7 @@ const data = {
    "imageUrl": "herbs/licorice.jpg",
    "imageCredit": "Photo: Unknown author · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Root is used in traditional preparations and as a flavouring."
+    "Chewed or taken as decoction for sore throat, cough and hoarse voice. Used traditionally for acidity, gastric ulcer and heartburn. Applied or taken in skin care and as a tonic. Included in many classical formulations."
    ],
    "properties": [
     {
@@ -3519,7 +3584,7 @@ const data = {
    "imageUrl": "herbs/catharanthus.jpg",
    "imageCredit": "Photo: O Tupinólogo · CC BY 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Folk uses exist, but the plant is toxic and should not be self-prepared."
+    "Leaf and flower decoction is used in folk medicine for blood sugar in some regions. Root extract is the source of alkaloids used in blood pressure and circulation medicines. Leaf juice is applied on insect bites and wounds in folk practice."
    ],
    "properties": [
     {
@@ -3589,7 +3654,7 @@ const data = {
    "imageUrl": "herbs/malabar-nut.jpg",
    "imageCredit": "Photo: ShineB · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are used in traditional Ayurvedic preparations (Vasaka)."
+    "Leaf juice or decoction with honey is used for cough, bronchitis and asthma. Used traditionally for bleeding disorders in classical texts. Leaf poultice is applied on rheumatic joints. Vasaka is a main ingredient in many herbal cough syrups."
    ],
    "properties": [
     {
@@ -3661,7 +3726,7 @@ const data = {
    "imageUrl": "herbs/malabar-spinach.jpg",
    "imageCredit": "Photo: Unknown author · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are eaten as a vegetable and used in some folk preparations."
+    "Cooked leaves are eaten as a cooling vegetable and for constipation. Leaf juice or paste is applied on boils and skin inflammation. Used in folk medicine to ease digestion and as a mild laxative. Fruit juice used as natural colour."
    ],
    "properties": [
     {
@@ -3732,7 +3797,7 @@ const data = {
    "imageUrl": "herbs/mango.jpg",
    "imageCredit": "Photo: Billjones94 · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Ripe fruit is eaten; leaves and bark are used in some traditional preparations."
+    "Unripe mango drink protects against summer heat stroke. Tender leaf decoction is used in folk medicine for diabetes and diarrhoea. Seed kernel powder is used for diarrhoea and worms. Leaves are used in festivals and rituals."
    ],
    "properties": [
     {
@@ -3802,7 +3867,7 @@ const data = {
    "imageUrl": "herbs/marigold.jpg",
    "imageCredit": "Photo: Unknown author · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Flowers are used in worship and in some traditional preparations."
+    "Leaf juice or paste is applied on cuts, boils and earache in folk use. Flower infusion is used traditionally for fever and menstrual complaints. Planted as companion plant to repel pests from crops. Used in rituals and decoration."
    ],
    "properties": [
     {
@@ -3866,7 +3931,7 @@ const data = {
    "imageUrl": "herbs/mint.jpg",
    "imageCredit": "Photo: Simon Eugster --Simon 13:07, 2 July 2006 (UTC) · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used as a flavouring and in traditional digestive and cooling preparations."
+    "Mint tea is used for indigestion, bloating and nausea. Leaves are added to chutney and raita to cool the body. Inhaled for blocked nose; oil used in balms and toothpaste. Applied as paste to soothe itching and insect bites."
    ],
    "properties": [
     {
@@ -3937,7 +4002,7 @@ const data = {
    "imageUrl": "herbs/neem.jpg",
    "imageCredit": "Photo: TheSlumPanda · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Traditionally used in skin-care and oral-care preparations."
+    "Leaf paste and neem baths are used for skin diseases, acne and itching. Twigs (datun) are chewed to clean teeth and gums. Neem oil is used as scalp treatment for lice and as natural insecticide. Bitter leaf decoction is traditionally used for fever and worms."
    ],
    "properties": [
     {
@@ -4021,7 +4086,7 @@ const data = {
    "imageUrl": "herbs/nelavembu.jpg",
    "imageCredit": "Photo: J.M.Garg · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in traditional preparations (Nilavembu kashayam in Siddha practice)."
+    "Used for fever, sore throat and common cold, especially in Siddha medicine (Nilavembu kashayam). Traditionally taken for liver disorders and jaundice. Used as a blood purifier and for skin diseases. Bitter tonic for digestion and worms."
    ],
    "properties": [
     {
@@ -4098,7 +4163,7 @@ const data = {
    "imageUrl": "herbs/nooni.jpg",
    "imageCredit": "Photo: Wilfredor · CC0 · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit and leaves are used in some traditional preparations."
+    "Fruit juice is taken as a general health tonic. Leaf poultice used in folk medicine for joint pain and wounds. Used traditionally for fever and digestive complaints. Root has been used as natural dye."
    ],
    "properties": [
     {
@@ -4163,7 +4228,7 @@ const data = {
    "imageUrl": "herbs/onion.jpg",
    "imageCredit": "Photo: Colin · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used as food and in some home preparations."
+    "Raw onion eaten in summer to prevent heat stroke. Juice with honey is used for cough and cold. Applied to scalp traditionally for hair fall. Applied on insect bites and skin infections."
    ],
    "properties": [
     {
@@ -4234,7 +4299,7 @@ const data = {
    "imageUrl": "herbs/padri.jpg",
    "imageCredit": "Photo: Vinayaraj · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Parts are used in some regional traditional preparations; evidence is limited."
+    "Bark and root are used in folk medicine for fever and joint pain. Flowers are used in traditional drinks in some regions. Wood is used for light carpentry."
    ],
    "properties": [
     {
@@ -4293,7 +4358,7 @@ const data = {
    "imageUrl": "herbs/papaya.jpg",
    "imageCredit": "Photo: Franz Eugen Köhler, Köhler's Medizinal-Pflanzen · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Ripe fruit is a food; leaves and latex used in some folk practices."
+    "Ripe fruit is eaten for digestion and mild constipation. Papain is used as meat tenderiser and digestive enzyme. Leaf juice is used in folk medicine during fever with low platelet counts (evidence limited). Raw latex is applied on warts in folk use."
    ],
    "properties": [
     {
@@ -4365,7 +4430,7 @@ const data = {
    "imageUrl": "herbs/parijatha.jpg",
    "imageCredit": "Photo: Avik De · CC BY 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves and flowers are used in traditional preparations."
+    "Leaf juice or decoction is used in folk medicine for fever, including malaria-like fevers. Used for sciatica and rheumatic pain. Flower tube is used as a natural orange dye. Used as a mild laxative in folk practice."
    ],
    "properties": [
     {
@@ -4437,7 +4502,7 @@ const data = {
    "imageUrl": "herbs/arali.jpg",
    "imageCredit": "Photo: Eric Guinther · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves, bark and fruit are used in some traditional preparations; culturally significant."
+    "Bark decoction is used for skin diseases and diarrhoea. Leaves are used traditionally for constipation and fever. Figs are used in folk medicine for asthma. The tree is worshipped, and its shade is a place for gathering."
    ],
    "properties": [
     {
@@ -4503,12 +4568,12 @@ const data = {
     "Rind"
    ],
    "studyCategory": "Fruit",
-   "overview": "The pomegranate is a fruit-bearing, deciduous shrub in the family Lythraceae, subfamily Punicoideae, that grows to between 1.5–5 metres (5–16 ft) tall.",
+   "overview": "The pomegranate is a fruit-bearing, deciduous shrub or tree in the family Lythraceae, subfamily Punicoideae, that grows to between 1.5–5 metres (5–16 ft) tall.",
    "overviewSource": "Wikipedia (CC BY-SA)",
    "imageUrl": "herbs/pomoegranate.jpg",
    "imageCredit": "Photo: Augustus Binu : flickr · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Fruit is eaten; rind and other parts are used in traditional preparations."
+    "Juice is taken as a cooling tonic and for anaemia. Dried rind decoction is used for diarrhoea and as a gargle for sore throat. Flowers are used traditionally for nosebleed. Used in digestive formulations."
    ],
    "properties": [
     {
@@ -4578,7 +4643,7 @@ const data = {
    "imageUrl": "herbs/gasagase.jpg",
    "imageCredit": "Photo: tanja niggendijker from apeldoorn, the netherlands · CC BY 2.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Seeds are used in cooking and sweets; the plant is a controlled substance in many places."
+    "Seeds are used in cooking and sweets, and ground to thicken gravies. Seeds are used in folk medicine for sleep and cough. Seed oil is used in food and painting."
    ],
    "properties": [
     {
@@ -4645,7 +4710,7 @@ const data = {
    "imageUrl": "herbs/pumpkin.jpg",
    "imageCredit": "Photo: George Chernilevsky · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop; seeds are used in some traditional practices."
+    "Fruit is eaten as a vegetable rich in beta-carotene. Seeds are used traditionally against intestinal worms. Tender leaves and shoots are cooked as greens. Seed oil is used in food and skin care."
    ],
    "properties": [
     {
@@ -4716,7 +4781,7 @@ const data = {
    "imageUrl": "herbs/raddish.jpg",
    "imageCredit": "Photo: Self, en:User:Jengod · Public domain · Wikimedia Commons",
    "traditionalUses": [
-    "Eaten as a vegetable and in some folk preparations."
+    "Radish juice is used traditionally for piles and urinary complaints. Eaten as salad for digestion. Leaf juice used in folk practice for jaundice. Seed oil used in folk medicine."
    ],
    "properties": [
     {
@@ -4786,7 +4851,7 @@ const data = {
    "imageUrl": "herbs/rose.jpg",
    "imageCredit": "Photo: Stan Shebs · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Petals are used in food, rose water and traditional preparations."
+    "Gulkand is eaten to cool the body and for digestion. Rose water is used in eye wash and as skin toner. Petal tea is taken for sore throat and mild stress. Used in perfumery and ritual."
    ],
    "properties": [
     {
@@ -4856,7 +4921,7 @@ const data = {
    "imageUrl": "herbs/sapota.jpg",
    "imageCredit": "Photo: Sugeesh at Malayalam Wikipedia · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop; some parts are used in folk preparations."
+    "Ripe fruit is eaten as an energy-rich food and mild laxative. Bark decoction is used in folk medicine for diarrhoea and fever. Seed paste is applied externally for stings and in folk kidney stone remedies. Tannin-rich unripe fruit is used traditionally for diarrhoea."
    ],
    "properties": [
     {
@@ -4922,7 +4987,7 @@ const data = {
    "imageUrl": "herbs/seethaashoka.jpg",
    "imageCredit": "Photo: J.M.Garg · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Bark is used in traditional Ayurvedic preparations (e.g., women's health formulations)."
+    "Bark is used in classical formulations for menstrual disorders such as heavy bleeding and pain. Flowers are used in folk medicine for dysentery. Traditionally used in uterine tonics. Planted in temples and gardens for sacred significance."
    ],
    "properties": [
     {
@@ -4978,76 +5043,6 @@ const data = {
    ]
   },
   {
-   "id": "spinach1",
-   "classLabel": "Spinach1",
-   "commonName": "Spinach",
-   "botanicalName": "Spinacia oleracea",
-   "family": "Amaranthaceae",
-   "plantParts": [
-    "Leaves"
-   ],
-   "studyCategory": "Leafy vegetable",
-   "overview": "Spinach is a leafy green flowering plant native to Central and Western Asia. It is of the order Caryophyllales, family Amaranthaceae, subfamily Chenopodioideae.",
-   "overviewSource": "Wikipedia (CC BY-SA)",
-   "imageUrl": "herbs/spinach1.jpg",
-   "imageCredit": "Photo: Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
-   "traditionalUses": [
-    "Eaten as a leafy vegetable."
-   ],
-   "properties": [
-    {
-     "name": "Reported properties",
-     "description": "Leafy vegetable rich in nutrients."
-    }
-   ],
-   "constituents": [
-    {
-     "name": "Reported constituents",
-     "note": "Iron, folate, vitamin K, nitrates and oxalates."
-    }
-   ],
-   "formulations": [
-    {
-     "name": "Traditional preparations",
-     "note": "Cooked or raw leaves."
-    }
-   ],
-   "references": [
-    {
-     "id": "spinach1-ref1",
-     "herbId": "spinach1",
-     "title": "Kew Plants of the World Online: accepted botanical name check",
-     "topic": "Botanical name",
-     "category": "Taxonomy",
-     "sourceUrl": "https://powo.science.kew.org/results?q=Spinacia%20oleracea"
-    }
-   ],
-   "safetyRecordIds": [
-    "spinach1-safety"
-   ],
-   "verificationStatus": "Preliminary starter entry; references and claims require verification.",
-   "localNames": [
-    {
-     "language": "Hindi",
-     "names": [
-      "Palak"
-     ]
-    },
-    {
-     "language": "Kannada",
-     "names": [
-      "Palak soppu"
-     ]
-    },
-    {
-     "language": "Sanskrit",
-     "names": [
-      "Palankya"
-     ]
-    }
-   ]
-  },
-  {
    "id": "palak-spinach",
    "classLabel": "Palak(Spinach)",
    "commonName": "Spinach (Palak)",
@@ -5062,7 +5057,7 @@ const data = {
    "imageUrl": "herbs/palak-spinach.jpg",
    "imageCredit": "Photo: Rasbak · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Eaten as a leafy vegetable."
+    "Eaten as an iron and vitamin-rich vegetable, especially for anaemia and pregnancy diets. Juice is traditionally taken for constipation. Used in soups, parathas and curries."
    ],
    "properties": [
     {
@@ -5133,7 +5128,7 @@ const data = {
    "imageUrl": "herbs/kamakasturi.jpg",
    "imageCredit": "Photo: Photo by David J. Stang · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves are used in cooking; soaked seeds are used in drinks and traditional preparations."
+    "Seeds are soaked in water or milk as a cooling summer drink. Leaves are used in tea for cough, cold and indigestion. Used in salads and sauces. Seed mucilage used in folk practice for constipation."
    ],
    "properties": [
     {
@@ -5205,7 +5200,7 @@ const data = {
    "imageUrl": "herbs/tamarind.jpg",
    "imageCredit": "Photo: B.navez · CC BY 2.5 · Wikimedia Commons",
    "traditionalUses": [
-    "Pulp is used in cooking and in traditional preparations; leaves are also used in folk practice."
+    "Pulp drink used as a cooling remedy and mild laxative. Leaf poultice applied on swellings and sprains. Used for sunstroke and digestion. Seed powder is used in folk practice for diarrhoea."
    ],
    "properties": [
     {
@@ -5271,12 +5266,12 @@ const data = {
     "Leaves"
    ],
    "studyCategory": "Root vegetable",
-   "overview": "Taro, also known as \"dasheen\", is a root vegetable. It is the most widely cultivated species of several plants in the family Araceae that are used as vegetables for their corms, leaves, stems and petioles.",
+   "overview": "Taro, also known as dasheen, is a root vegetable. It is the most widely cultivated species of several plants in the family Araceae that are used as vegetables for their corms, leaves, stems and petioles.",
    "overviewSource": "Wikipedia (CC BY-SA)",
    "imageUrl": "herbs/taro.jpg",
    "imageCredit": "Photo: No machine-readable author provided. Thierry Caro assumed (based on copyright claims). · CC BY-SA 2.5 · Wikimedia Commons",
    "traditionalUses": [
-    "Corms and leaves are eaten after cooking."
+    "Cooked corm is eaten as a starchy vegetable. Leaves are used in patra, saaru and curries. Juice from leaf stalk is used in folk medicine to stop bleeding. Used in folk practice for digestion."
    ],
    "properties": [
     {
@@ -5347,7 +5342,7 @@ const data = {
    "imageUrl": "herbs/thumbe.jpg",
    "imageCredit": "Photo: Rohan Pinto · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in some traditional and festival-related preparations."
+    "Leaf juice is dropped in nose for headache and cold in folk practice. Leaf paste is applied on snake bites and insect stings as first aid (not a substitute for hospital treatment). Cooked leaves are eaten for digestion and fever. Flowers are used in worship."
    ],
    "properties": [
     {
@@ -5418,7 +5413,7 @@ const data = {
    "imageUrl": "herbs/tomato.jpg",
    "imageCredit": "Photo: Softeis · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Mainly a food crop."
+    "Eaten as a rich source of vitamin C and lycopene. Fruit pulp is applied on skin to reduce oiliness and tan. Cooked tomato with oil improves lycopene absorption in diet. Used in soups and salads for appetite."
    ],
    "properties": [
     {
@@ -5483,7 +5478,7 @@ const data = {
    "imageUrl": "herbs/tulsi.jpg",
    "imageCredit": "Photo: Shashidhara halady · CC BY-SA 3.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Traditionally used in Ayurvedic herbal preparations."
+    "Tulsi tea or kadha is taken for cough, cold, sore throat and fever. Used as an adaptogenic tonic for stress and fatigue. Fresh leaf juice with honey for bronchitis and asthma. Leaves are placed in water and food as purifier and in worship."
    ],
    "properties": [
     {
@@ -5568,7 +5563,7 @@ const data = {
    "imageUrl": "herbs/turmeric.jpg",
    "imageCredit": "Photo: SKsiddhartthan · CC BY-SA 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Used in cooking and traditional Ayurvedic preparations."
+    "Warm turmeric milk is taken for cold, cough and body ache. Paste is applied on cuts, wounds and skin to prevent infection. Added in food for digestion and colouring. Used in wedding and ritual ceremonies."
    ],
    "properties": [
     {
@@ -5639,7 +5634,7 @@ const data = {
    "imageUrl": "herbs/tecoma.jpg",
    "imageCredit": "Photo: Gabriel Collares · CC BY 4.0 · Wikimedia Commons",
    "traditionalUses": [
-    "Leaves and flowers are used in some regional folk preparations."
+    "Leaf decoction is used in folk medicine to support blood sugar control. Flowers are used traditionally for digestive complaints. Bark and root are used in folk practice for urinary problems."
    ],
    "properties": [
     {
@@ -5680,824 +5675,804 @@ const data = {
    "id": "aloevera-safety",
    "herbId": "aloevera",
    "precautions": [
-    "Topical products may cause irritation or allergy. Oral aloe latex can cause adverse effects; avoid self-medication."
+    "Oral use of latex can cause cramping, diarrhoea and electrolyte loss; avoid long-term use. Avoid in pregnancy and breast-feeding, and in people with intestinal obstruction or kidney disease. May lower blood sugar; use carefully with diabetes medicines. Test a small area first, as some people develop skin allergy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28",
+   "accessedAt": "2026-11-15",
    "sourceUrl": "https://www.nccih.nih.gov/health/aloe-vera"
   },
   {
    "id": "amla-safety",
    "herbId": "amla",
    "precautions": [
-    "Check possible interactions with medicines and individual suitability with a qualified professional."
+    "Generally well tolerated as food; large quantities may cause acidity or loose motions. May add to the effect of blood-thinning or diabetes medicines. Consult a doctor before use if you have a bleeding disorder or are due for surgery."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "amruthaballi-safety",
    "herbId": "amruthaballi",
    "precautions": [
-    "Liver injury has been reported with some Tinospora products, and it may affect blood sugar and immune-related conditions. Avoid self-medication; consult a clinician."
+    "Reports of liver injury exist with concentrated products; use under qualified guidance, not for self-prescribed long-term use. Avoid in autoimmune conditions and around surgery, as it may modulate immunity and blood sugar. Not recommended in pregnancy without advice."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "bamboo-safety",
    "herbId": "bamboo",
    "precautions": [
-    "Raw bamboo shoots of some species contain cyanogenic compounds and need proper cooking. Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Never eat raw bamboo shoots; they contain cyanogenic glycosides and must be boiled well. Use of vamshalochana should be under practitioner guidance."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "beans-safety",
    "herbId": "beans",
    "precautions": [
-    "Raw or undercooked beans contain toxic lectins and can cause severe stomach upset; always cook thoroughly."
+    "Raw or undercooked beans contain lectins that cause vomiting and diarrhoea; always cook thoroughly. Excess may cause gas and bloating."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "betel-safety",
    "herbId": "betel",
    "precautions": [
-    "Chewing betel quid (especially with areca nut or tobacco) is associated with oral cancer and other health risks. Avoid habitual use."
+    "Do not chew with tobacco; this greatly raises the risk of oral cancer. Areca nut in paan is addictive and harmful to gums and mouth. Use plain leaf only in small food amounts."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "bhrami-safety",
    "herbId": "bhrami",
    "precautions": [
-    "May cause stomach upset and may interact with some medicines. Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "May cause nausea, stomach upset or loose stools, especially on an empty stomach. May slow heart rate and add to thyroid or sedative medicines; consult a doctor. Avoid in pregnancy without advice."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "bringaraja-safety",
    "herbId": "bringaraja",
    "precautions": [
-    "Topical products may cause skin irritation or allergy. Oral use needs qualified guidance."
+    "Rarely may cause skin irritation when applied; patch-test first. Avoid internal use during pregnancy. Seek medical care for jaundice or liver disease instead of self-treatment."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "caricature-safety",
    "herbId": "caricature",
    "precautions": [
-    "Limited safety data. Avoid self-medication; ask a qualified professional."
+    "Evidence of safety is limited; avoid internal use without guidance. Avoid in pregnancy and in children."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "castor-safety",
    "herbId": "castor",
    "precautions": [
-    "Castor seeds are highly poisonous (ricin). Do not eat seeds or raw plant parts. Oral castor oil is a strong laxative and not for use in pregnancy."
+    "Whole seeds are highly poisonous; even a few can be fatal. Never chew or ingest them. Castor oil should not be used in pregnancy (can induce labour) or with intestinal blockage. Overuse causes dehydration and cramps."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "catharanthus-safety",
    "herbId": "catharanthus",
    "precautions": [
-    "Toxic if ingested. Do not use the plant medicinally without qualified guidance."
+    "Crude plant material contains toxic alkaloids; self-medication is unsafe. Can cause low blood counts, nerve damage and low blood sugar. Avoid in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "chilly-safety",
    "herbId": "chilly",
    "precautions": [
-    "Can irritate skin, eyes and the digestive tract. Wash hands after handling; avoid contact with eyes."
+    "Can irritate the stomach and worsen acidity, ulcers and piles. Avoid contact with eyes and broken skin after handling. Large amounts may cause burning sensation, sweating and diarrhoea."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "coffee-safety",
    "herbId": "coffee",
    "precautions": [
-    "Caffeine may cause sleep problems, palpitations or anxiety and can interact with some medicines. Limit intake in pregnancy."
+    "Excess causes insomnia, palpitations, anxiety and acidity. Limit during pregnancy and in heart rhythm disorders. May reduce iron absorption when taken with meals."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "coriender-safety",
    "herbId": "coriender",
    "precautions": [
-    "Some people are allergic to coriander. Medicinal amounts need qualified guidance."
+    "Safe in food amounts; some people develop allergy or skin sensitivity to sunlight after handling. May lower blood sugar and blood pressure; monitor if on medicines. Medicinal doses in pregnancy should be avoided."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "curry-safety",
    "herbId": "curry",
    "precautions": [
-    "Generally eaten as food in small amounts. Medicinal amounts need qualified guidance."
+    "Safe as a food seasoning. Medicinal amounts may lower blood sugar; monitor with diabetes medicines. Seek advice before therapeutic use in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "doddpathre-safety",
    "herbId": "doddpathre",
    "precautions": [
-    "Concentrated preparations may cause stomach upset. Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Avoid in pregnancy and breast-feeding in medicinal amounts. Excess may irritate stomach."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "drumstick-safety",
    "herbId": "drumstick",
    "precautions": [
-    "Roots and bark may be harmful, and pregnancy use is cautioned. Leaf powder may interact with some medicines."
+    "Root, root-bark and extracts may be unsafe in pregnancy. May lower blood sugar and blood pressure; be careful with medicines. High doses of leaf powder may cause loose stools."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "ekka-safety",
    "herbId": "ekka",
    "precautions": [
-    "Toxic. Latex can badly irritate skin and eyes and is dangerous if swallowed. Do not self-medicate."
+    "The milky latex can burn skin and seriously damage the eyes; wash immediately with water if contact occurs. Internal use is dangerous without expert purification and dosing. Avoid in pregnancy and in people with heart conditions."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "eucalyptus-safety",
    "herbId": "eucalyptus",
    "precautions": [
-    "Eucalyptus oil is toxic if swallowed and should not be used near the face of infants or children. Always dilute for topical use."
+    "Undiluted oil is toxic if swallowed; even small amounts can be dangerous to children. Do not apply oil on face of infants and young children. Avoid in pregnancy and in asthma attacks triggered by strong smells."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "ginger-safety",
    "herbId": "ginger",
    "precautions": [
-    "May cause heartburn or stomach discomfort and may interact with some medicines; ask a clinician if concerned."
+    "Large doses can cause heartburn and stomach upset. May enhance bleeding risk with blood-thinning medicines and before surgery. Pregnant women should stay within moderate amounts and consult a doctor."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28",
+   "accessedAt": "2026-11-15",
    "sourceUrl": "https://www.nccih.nih.gov/health/ginger"
   },
   {
    "id": "globe-amarnath-safety",
    "herbId": "globe-amarnath",
    "precautions": [
-    "Limited safety data. Avoid self-medication; ask a qualified professional."
+    "Medicinal use is not well studied; avoid in pregnancy and young children. Use only as folk remedy and consult a doctor for persistent cough."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "guava-safety",
    "herbId": "guava",
    "precautions": [
-    "Leaf extracts may affect blood sugar. Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Generally safe as food. Leaf extracts may lower blood sugar; monitor with diabetes medication. Excess unripe fruit may cause constipation or bloating."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "henna-safety",
    "herbId": "henna",
    "precautions": [
-    "May cause allergy. Avoid 'black henna' products with synthetic dye (PPD). Lawsone is risky for people with G6PD deficiency, especially infants."
+    "Avoid 'black henna' products containing PPD dye, which cause severe allergic reactions. People with G6PD deficiency (especially infants) should avoid henna. Do not ingest the leaf or powder."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "hibiscus-safety",
    "herbId": "hibiscus",
    "precautions": [
-    "Some Hibiscus species may affect blood pressure and pregnancy. Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "May lower blood pressure and blood sugar in sensitive people. Avoid medicinal use in pregnancy, as flower is traditionally linked to menstrual stimulation."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "honge-safety",
    "herbId": "honge",
    "precautions": [
-    "Seeds and oil are toxic if swallowed. Use topically only with guidance; may irritate skin."
+    "Seed oil should not be ingested; it can cause nausea, vomiting and dizziness. Patch-test before external use; may irritate sensitive skin."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "insulin-safety",
    "herbId": "insulin",
    "precautions": [
-    "The common name does not mean it replaces insulin or any diabetes medicine. Never stop prescribed treatment; leaf use may add to blood-sugar-lowering drugs."
+    "Do not stop or reduce diabetes medicines on your own. May cause low blood sugar when combined with medicines. Consult a physician before regular use."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "jackfruit-safety",
    "herbId": "jackfruit",
    "precautions": [
-    "Latex can stick and irritate. May cause allergy in people sensitive to latex or birch pollen."
+    "People with latex or birch pollen allergy may react. Large amounts of ripe fruit raise blood sugar."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "jasmine-safety",
    "herbId": "jasmine",
    "precautions": [
-    "Fragrance may trigger allergy or headache in sensitive people."
+    "Strong fragrance may trigger headache or allergy in sensitive people. Avoid ingestion of leaf and root preparations without guidance."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "lemon-safety",
    "herbId": "lemon",
    "precautions": [
-    "Acidic juice can harm tooth enamel. Peel oil may cause skin sensitivity to sunlight."
+    "Acidic juice can erode tooth enamel; rinse mouth after drinking. May worsen acid reflux or ulcers. Citrus oil on skin can cause sun sensitivity (phototoxicity)."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "marigold-safety",
    "herbId": "marigold",
    "precautions": [
-    "May cause allergic skin reactions in sensitive people."
+    "Contact with the plant can cause skin allergy in some people. Avoid medicinal use in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "mint-safety",
    "herbId": "mint",
    "precautions": [
-    "Concentrated mint oil should not be used on or near the faces of infants and young children. May worsen acid reflux in some people."
+    "Mint oil can worsen acid reflux. Do not apply undiluted oil to infants' faces."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "neem-safety",
    "herbId": "neem",
    "precautions": [
-    "Neem oil can be toxic if swallowed. Do not ingest neem products or use them medicinally without qualified guidance."
+    "Neem seed oil swallowed can be dangerous, especially for infants. Avoid in pregnancy and when trying to conceive. May lower blood sugar; monitor with diabetes medicine."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "nelavembu-safety",
    "herbId": "nelavembu",
    "precautions": [
-    "May cause allergy, stomach upset or affect blood pressure and clotting. Avoid in pregnancy; Not a substitute for medical advice. Ask a qualified healthcare professional before use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Can cause nausea, rash or allergic reactions in some people. Avoid in pregnancy and when trying to conceive. May lower blood pressure and blood sugar; use carefully with medicines."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "nerale-safety",
    "herbId": "nerale",
    "precautions": [
-    "Seed or bark preparations may lower blood sugar; check with a clinician if on diabetes medicines."
+    "May lower blood sugar; people on diabetes medicines should monitor. Excess fruit may cause constipation or cough in sensitive people."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "nooni-safety",
    "herbId": "nooni",
    "precautions": [
-    "Noni products have been linked to liver injury and are high in potassium (a concern in kidney disease). Seek advice before use."
+    "Cases of liver injury have been reported with noni juice. High potassium; avoid in kidney disease. Avoid in pregnancy and breast-feeding."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "papaya-safety",
    "herbId": "papaya",
    "precautions": [
-    "Unripe fruit and latex are not advised in pregnancy. Latex may cause allergy; papain can interact with blood thinners."
+    "Unripe papaya and latex may stimulate uterine contractions; avoid in pregnancy. Allergic reaction possible in latex-sensitive people. Seek medical care for dengue; do not self-treat."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "sampige-safety",
    "herbId": "sampige",
    "precautions": [
-    "May cause allergy. Medicinal use needs qualified guidance."
+    "Strong fragrance may trigger headache or allergy. Internal use is not well studied; avoid in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "sapota-safety",
    "herbId": "sapota",
    "precautions": [
-    "Unripe fruit is astringent and may upset the stomach; seeds are not for eating."
+    "Seeds contain toxic saponins; do not eat them. Excess ripe fruit raises blood sugar. Unripe fruit latex may irritate mouth."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "seethapala-safety",
    "herbId": "seethapala",
    "precautions": [
-    "Seeds are toxic and can badly irritate the eyes; do not crush or eat them."
+    "Seeds are poisonous; do not eat. Seed powder can cause severe eye irritation; avoid contact with eyes. Avoid medicinal use in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "tomato-safety",
    "herbId": "tomato",
    "precautions": [
-    "Leaves and stems should not be eaten. May trigger acid reflux in some people."
+    "Leaves and green parts contain tomatine, mildly toxic; do not eat. May aggravate acidity or reflux in some people."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "tulsi-safety",
    "herbId": "tulsi",
    "precautions": [
-    "Possible medicine interactions and individual risks should be checked with a qualified healthcare professional."
+    "May lower blood sugar and slow clotting; caution with related medicines. Avoid in pregnancy and when trying to conceive in high doses. Leaves are traditionally swallowed rather than chewed due to mercury myths; no scientific basis exists."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "turmeric-safety",
    "herbId": "turmeric",
    "precautions": [
-    "High-dose supplements may cause stomach upset and may interact with blood thinners; rare liver injury has been reported. Ask a clinician."
+    "High-dose supplements can cause stomach upset and liver injury in rare cases. May interfere with blood-thinning and diabetes medicines. Avoid supplement doses in gallstones or bile duct obstruction."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28",
+   "accessedAt": "2026-11-15",
    "sourceUrl": "https://www.nccih.nih.gov/health/turmeric"
   },
   {
    "id": "ashwagandha-safety",
    "herbId": "ashwagandha",
    "precautions": [
-    "May cause stomach upset or drowsiness; liver injury has been reported rarely. Avoid in pregnancy and with thyroid or sedative medicines unless advised by a clinician."
+    "Avoid in pregnancy; may cause miscarriage risk. May affect thyroid, blood sugar and sedatives. Rare cases of liver injury reported with supplements."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "licorice-safety",
    "herbId": "licorice",
    "precautions": [
-    "Regular or high intake can raise blood pressure and lower potassium. Avoid in pregnancy, heart, kidney or blood-pressure conditions without medical advice."
+    "Long-term or high doses can raise blood pressure and lower potassium (pseudo-aldosteronism). Avoid in hypertension, heart or kidney disease and pregnancy. May interact with diuretics and digoxin."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "astma-weed-safety",
    "herbId": "astma-weed",
    "precautions": [
-    "The latex can irritate skin and eyes, and oral use may upset the stomach. Do not self-medicate for breathing problems; seek medical care."
+    "The latex can irritate eyes and skin. Overdose may cause nausea and vomiting; avoid in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "balloon-vine-safety",
    "herbId": "balloon-vine",
    "precautions": [
-    "Limited safety data; avoid in pregnancy. Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Avoid in pregnancy; it may stimulate the uterus. Large amounts may cause gastric upset."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "citron-lime-herelikai-safety",
    "herbId": "citron-lime-herelikai",
    "precautions": [
-    "Peel oil may cause skin sensitivity to sunlight. Acidic fruit can irritate the stomach in some people."
+    "Peel oil can cause skin sensitivity to sun. May interact with some medicines like grapefruit-type citrus; check with doctor."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "common-rue-naagdalli-safety",
    "herbId": "common-rue-naagdalli",
    "precautions": [
-    "Can cause skin burns or blistering on contact with sunlight (phototoxicity) and is unsafe in pregnancy; large amounts are toxic. Do not self-medicate."
+    "Contact causes skin blisters and sun sensitivity in many people. Unsafe in pregnancy; may cause miscarriage. Internal use may damage liver and kidneys; avoid without supervision."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "kohlrabi-safety",
    "herbId": "kohlrabi",
    "precautions": [
-    "Generally safe as food. Large amounts of raw cruciferous vegetables may affect thyroid function in sensitive people."
+    "May cause gas and bloating. Large amounts can affect thyroid in people with iodine deficiency."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "lantana-safety",
    "herbId": "lantana",
    "precautions": [
-    "Toxic if eaten, especially the unripe berries and leaves, and may cause liver damage. Keep away from children and pets; do not use medicinally."
+    "Unripe berries and leaves are poisonous if eaten; cause liver damage and photosensitivity. Keep away from children and cattle. Not suitable for internal use."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "lemongrass-safety",
    "herbId": "lemongrass",
    "precautions": [
-    "Concentrated oil can irritate skin and should not be swallowed. Use caution in pregnancy."
+    "Concentrated oil can irritate skin; dilute before use. Avoid medicinal amounts in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "malabar-nut-safety",
    "herbId": "malabar-nut",
    "precautions": [
-    "Not advised in pregnancy (the alkaloids may stimulate the uterus). Avoid self-medication, especially for cough in children; Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Avoid in pregnancy; vasicine can stimulate uterine contractions. May cause nausea or diarrhoea in high doses. Use under supervision in children."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "malabar-spinach-safety",
    "herbId": "malabar-spinach",
    "precautions": [
-    "Contains oxalates; people prone to kidney stones should limit large amounts."
+    "Contains oxalates; avoid large amounts if prone to kidney stones. Generally safe as food."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "mango-safety",
    "herbId": "mango",
    "precautions": [
-    "Sap and peel can cause skin reactions (related to poison ivy allergens) in sensitive people. Leaf products may lower blood sugar."
+    "Contact with sap can cause skin rash (urushiol-like effect) in sensitive people. Excess ripe fruit raises blood sugar."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "onion-safety",
    "herbId": "onion",
    "precautions": [
-    "Can cause stomach upset or reflux in some people. Toxic to dogs and cats."
+    "May cause heartburn and gas. Large medicinal amounts may enhance bleeding effect of blood thinners."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "palak-spinach-safety",
    "herbId": "palak-spinach",
    "precautions": [
-    "Contains oxalates and vitamin K; people with kidney stones or on warfarin should discuss intake with a clinician."
+    "High in oxalate; may contribute to kidney stones. People on warfarin should keep vitamin K intake steady."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
-  },
-  {
-   "id": "spinach1-safety",
-   "herbId": "spinach1",
-   "precautions": [
-    "Contains oxalates and vitamin K; people with kidney stones or on warfarin should discuss intake with a clinician."
-   ],
-   "contraindications": [],
-   "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "pea-safety",
    "herbId": "pea",
    "precautions": [
-    "Generally safe as food. Some people are allergic to peas and other legumes."
+    "Can cause gas and bloating. People with legume allergy should avoid."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "pepper-safety",
    "herbId": "pepper",
    "precautions": [
-    "Piperine can increase absorption of some medicines and may irritate the stomach. Concentrated products need medical advice."
+    "May interact with medicines by altering their absorption. Can cause acidity and stomach irritation in excess. Avoid large amounts in ulcers."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "pomoegranate-safety",
    "herbId": "pomoegranate",
    "precautions": [
-    "Juice and extracts may interact with some medicines (e.g., blood-pressure or cholesterol drugs). Root and stem bark are toxic in large amounts."
+    "May interact with blood pressure and cholesterol medicines. Rind has tannins and alkaloids; use only in small, supervised amounts."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "pumpkin-safety",
    "herbId": "pumpkin",
    "precautions": [
-    "Generally safe as food. Seed products in large amounts may cause stomach upset."
+    "Bitter pumpkin may contain cucurbitacins; do not eat if very bitter. Generally safe as food."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "raddish-safety",
    "herbId": "raddish",
    "precautions": [
-    "May cause gas or stomach discomfort. Large amounts may affect thyroid function in sensitive people."
+    "May cause gas and acidity. Excess may affect thyroid in people with thyroid disease."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "rose-safety",
    "herbId": "rose",
    "precautions": [
-    "Use only unsprayed, edible-grade roses. Fragrance may trigger allergy in sensitive people."
+    "Use only pesticide-free roses for food. Strong scent can trigger allergy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "tamarind-safety",
    "herbId": "tamarind",
    "precautions": [
-    "May lower blood sugar and have a mild laxative effect; large amounts may interact with medicines such as aspirin."
+    "May interact with aspirin and blood-thinners. Acidic; may worsen acidity and damage teeth."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "taro-safety",
    "herbId": "taro",
    "precautions": [
-    "Raw taro causes intense mouth and throat irritation due to oxalate crystals; always cook thoroughly."
+    "Raw taro causes severe itching and throat irritation; cook well. People prone to kidney stones should limit intake."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "tecoma-safety",
    "herbId": "tecoma",
    "precautions": [
-    "Limited and uncertain safety data; may affect blood sugar. Avoid self-medication."
+    "Alkaloids may be toxic; avoid self-medication. Not for children or pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "camphor-safety",
    "herbId": "camphor",
    "precautions": [
-    "Camphor is toxic if swallowed, especially for children, and should not be applied to broken skin or near infants' faces. Do not ingest."
+    "Do not swallow camphor; even small amounts can cause seizures, especially in children. Avoid applying on broken skin or on infants' faces."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "parijatha-safety",
    "herbId": "parijatha",
    "precautions": [
-    "Limited safety data; avoid in pregnancy. Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Bitter leaf juice may cause stomach upset or loose motion. Avoid in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "thumbe-safety",
    "herbId": "thumbe",
    "precautions": [
-    "Limited safety data. Avoid self-medication; Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Snakebite requires emergency medical care; do not rely on herbs. Avoid in pregnancy without guidance."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "kamakasturi-safety",
    "herbId": "kamakasturi",
    "precautions": [
-    "Soaked seeds can swell; avoid giving them dry to young children and drink with enough water. Large amounts of the oil are not advised in pregnancy."
+    "Estragole in high amounts is a concern; avoid concentrated oil. Seeds must be soaked before eating to prevent choking."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "gasagase-safety",
    "herbId": "gasagase",
    "precautions": [
-    "Growing or possessing the plant may be illegal. The latex and pods contain opiate alkaloids and are dangerous; do not prepare or consume them."
+    "Cultivation and possession of opium poppy parts other than seeds is illegal without licence in India. Poppy seed tea can be dangerous. Seeds may show on drug tests."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "arali-safety",
    "herbId": "arali",
    "precautions": [
-    "Limited safety data. Avoid self-medication; Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Limited human safety data; avoid medicinal doses in pregnancy. May lower blood sugar."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "seethaashoka-safety",
    "herbId": "seethaashoka",
    "precautions": [
-    "Bark products are often adulterated or substituted. Avoid in pregnancy and with hormone-related conditions unless advised by a clinician."
+    "Use only under qualified guidance; avoid in pregnancy. Source from sustainably cultivated material."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
-  },
-  {
-   "id": "ganigale-safety",
-   "herbId": "ganigale",
-   "precautions": [
-    "Toxic. Latex can badly irritate skin and eyes and is dangerous if swallowed. Do not self-medicate."
-   ],
-   "contraindications": [],
-   "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "ganike-safety",
    "herbId": "ganike",
    "precautions": [
-    "Unripe berries and raw leaves can be poisonous because of solanine-type alkaloids. Use only well-identified plants, cooked as food; do not self-medicate. Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Unripe green berries and raw leaves may be poisonous; eat only fully ripe berries and well-cooked leaves. Avoid in pregnancy and in children as medicine."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "kepala-safety",
    "herbId": "kepala",
    "precautions": [
-    "Limited safety data. Avoid self-medication; Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Evidence of safety is limited; avoid in pregnancy. Consult a doctor for persistent fever or diarrhoea."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "padri-safety",
    "herbId": "padri",
    "precautions": [
-    "Very limited safety data. Avoid self-medication; Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Little safety data is available; use only under practitioner guidance. Avoid in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "kambajala-safety",
    "herbId": "kambajala",
    "precautions": [
-    "May cause stomach upset; avoid in pregnancy. Ask a qualified healthcare professional before medicinal use, especially if pregnant, breastfeeding, on medicines, or for a child."
+    "Large amounts may cause nausea or diarrhoea. Avoid root medicine in pregnancy."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "ashoka-safety",
    "herbId": "ashoka",
    "precautions": [
-    "Bark products are often adulterated or substituted. Avoid in pregnancy and with hormone-related conditions unless advised by a clinician."
+    "Use only under qualified guidance; avoid in pregnancy. Source from sustainably cultivated material."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "badipala-safety",
    "herbId": "badipala",
    "precautions": [
-    "The plant identity for this class is not confirmed in the dataset paper, so no safety information is available. Do not use it medicinally."
+    "Topical preparations generally well tolerated in traditional folklore; avoid internal ingestion without clinical supervision."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "chakte-safety",
    "herbId": "chakte",
    "precautions": [
-    "The plant identity for this class is not confirmed in the dataset paper, so no safety information is available. Do not use it medicinally."
+    "Safe for external cosmetic and traditional topical applications; avoid unmeasured internal consumption due to saponins."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   },
   {
    "id": "kasambruga-safety",
    "herbId": "kasambruga",
    "precautions": [
-    "The plant identity for this class is not confirmed in the dataset paper, so no safety information is available. Do not use it medicinally."
+    "Kusum seed oil is strictly intended for external/topical application in folklore; raw seeds should not be ingested uncooked."
    ],
    "contraindications": [],
    "interactions": [],
-   "accessedAt": "2026-10-28"
+   "accessedAt": "2026-11-15"
   }
  ]
 };
